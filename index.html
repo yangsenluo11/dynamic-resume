@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#1b1a19">
+<title>楊森洛 Alessandro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 深夜回到房間的輪機員，安靜、溫暖、帶點玩心
+   IDEA: 書桌就是自我介紹；筆電螢幕上跑著一台真的能用的電腦
+   PICTURE: 寫實 3D 書桌：筆電、濃縮咖啡、手搖磨豆機、工作船模型、檯燈、筆記本、植物、吉他
+   COLOUR and TYPE: 夜色炭灰，檯燈暖光，桌布是黃昏海面與風機；Inter + Noto Sans TC
+   LAYOUT: 開場導覽 → 書桌 → 鏡頭推進螢幕 → 在螢幕上直接操作 */
+:root{color-scheme:dark;--bg:#1b1a19;--ink:#f2efe9;--mute:#a19d96;--accent:#ff7a45}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:radial-gradient(90% 80% at 50% 40%,#262422,#1b1a19 70%,#141312);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#css,#gl{position:fixed;inset:0}
+#gl{z-index:2}
+#gl.pass{pointer-events:none}
+#css .on{pointer-events:auto}
+.vig{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.5));transition:opacity .8s}
+.ui{position:fixed;z-index:5;transition:opacity .5s}
+.brand{top:22px;left:24px;font-weight:600;font-size:15px;letter-spacing:.01em;color:var(--ink)}
+.brand small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.story{left:24px;bottom:28px;width:min(440px,calc(100vw - 48px));padding:20px 22px 16px;border-radius:18px;background:rgba(22,21,20,.66);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.story p{margin:0 0 16px;font-size:17px;line-height:1.6;min-height:3.2em}
+.story .nav{display:flex;align-items:center;gap:10px}
+.story .dots{flex:1;display:flex;gap:6px}
+.story .dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.22);transition:all .3s}
+.story .dots i.a{width:18px;background:var(--ink)}
+.btn{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid rgba(255,255,255,.16);background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.btn.pri{background:var(--ink);color:#111;border-color:var(--ink);font-weight:600}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{left:50%;bottom:32px;transform:translateX(-50%);padding:10px 18px;border-radius:22px;background:rgba(22,21,20,.7);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);font-size:14px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.hint b{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,122,69,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,122,69,0)}}
+.hidden{opacity:0;pointer-events:none}
+#loading{position:fixed;inset:0;z-index:20;background:#0c0c0c;color:#cfcfcf;padding:max(24px,env(safe-area-inset-top)) 28px 24px;font:15px/1.65 Consolas,'Cascadia Mono',ui-monospace,Menlo,'Noto Sans TC',monospace;transition:opacity .7s;cursor:pointer;overflow:hidden}
+#bootlog{margin:0;white-space:pre;overflow:hidden;font-size:11.5px;line-height:15px;opacity:.55;color:#8fd8a8}
+#bootlog .h{color:#fff;opacity:.9}#bootlog .big{display:inline-block;margin-top:10px;font:700 clamp(28px,6vw,64px)/1 Consolas,ui-monospace,monospace;color:#fff;letter-spacing:.12em;text-shadow:2px 0 #ff2a6d,-2px 0 #22d3ee}
+.bbar{position:absolute;left:28px;right:28px;bottom:42px;height:2px;background:rgba(255,255,255,.1)}.bbar i{display:block;height:100%;width:0;background:#5fd38d;box-shadow:0 0 12px #5fd38d}
+.bpct{position:absolute;right:28px;bottom:54px;font:700 44px/1 Consolas,ui-monospace,monospace;color:#5fd38d;opacity:.85}
+#bootlog .ok{color:#5fd38d}#bootlog .d{color:#5a6a60}
+#bootlog .cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.15em;background:#cfcfcf;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:600px){#loading{font-size:12.5px;padding:20px 16px}}
+.hctl{right:20px;bottom:24px;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:24px;background:rgba(22,21,20,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:14px;user-select:none}
+.hctl span{color:var(--mute)}
+.hctl b{min-width:4.6em;text-align:center;font-variant-numeric:tabular-nums;color:#ff8a55}
+.hctl button{min-width:44px;height:40px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:none}
+.hctl button:active{background:rgba(255,138,85,.25)}
+.hctl button:focus-visible{outline:2px solid var(--accent)}
+@media(max-width:600px){.hctl{left:12px;right:12px;bottom:16px;justify-content:space-between}.hint{bottom:84px}}
+.enterp{left:50%;bottom:14vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 34px;border-radius:40px;border:1px solid rgba(255,255,255,.2);background:rgba(22,21,20,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font:inherit;cursor:pointer;animation:breathe 2.4s ease-in-out infinite}
+.enterp b{font-size:18px;letter-spacing:.08em}.enterp span{font-size:12px;color:var(--mute);letter-spacing:.12em}
+.enterp:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@keyframes breathe{50%{border-color:rgba(255,138,85,.7);box-shadow:0 0 30px rgba(255,138,85,.18)}}
+@media(prefers-reduced-motion:reduce){.enterp{animation:none}}
+.hs{position:fixed;inset:0;z-index:4;pointer-events:none;transition:opacity .4s}
+.hsp{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;margin:-11px 0 0 -11px;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:13px;cursor:pointer;pointer-events:auto;white-space:nowrap}
+.hsp i{width:22px;height:22px;border-radius:50%;background:rgba(255,122,69,.9);box-shadow:0 0 0 0 rgba(255,122,69,.6);animation:ping 1.8s infinite;border:2px solid #fff}
+.hsp span{padding:4px 10px;border-radius:12px;background:rgba(22,21,20,.72);backdrop-filter:blur(8px);opacity:.92}
+.hsp:hover span,.hsp:focus-visible span{background:#ff7a45;color:#111}
+.bub{position:fixed;left:0;top:0;z-index:6;pointer-events:none;padding:8px 14px;border-radius:14px;background:#f4f1ea;color:#1a1a1a;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.bub::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#f4f1ea}
+#hsT.a{background:rgba(255,138,85,.3)}
+.mp{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s}
+.mpc{--c1:#ff7a45;--c2:#7c1c10;position:relative;width:min(390px,94vw);max-height:92vh;overflow:auto;padding:22px 26px 20px;border-radius:30px;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 55%,#1a1a1a),color-mix(in srgb,var(--c2) 45%,#0d0d0d));box-shadow:0 30px 80px rgba(0,0,0,.55);transform:translateY(0);transition:transform .4s cubic-bezier(.2,.9,.3,1)}
+.mp.hidden .mpc{transform:translateY(40px)}
+.mp svg{fill:currentColor}
+.mpx{display:block;margin:0 auto 10px;width:44px;height:28px;border:0;background:rgba(255,255,255,.18);border-radius:14px;color:#fff;cursor:pointer}.mpx svg{width:22px;height:22px}
+.art{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.4);transform:scale(.86);transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.art.on{transform:scale(1)}.art svg{width:34%;height:34%}
+.mpt{margin:22px 0 14px}.mpt b{display:block;font-size:20px;line-height:1.25}.mpt span{color:rgba(255,255,255,.65);font-size:17px}
+#mpS,#mpV{width:100%;accent-color:#fff;height:22px}
+.tm{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums;margin-top:-2px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:34px;margin:14px 0 18px}
+.ctl button{width:52px;height:52px;border:0;background:none;color:#fff;cursor:pointer;border-radius:50%}.ctl svg{width:34px;height:34px}.ctl .big svg{width:46px;height:46px}
+.ctl button:active{background:rgba(255,255,255,.12)}
+.vol{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.6)}.vol svg{width:18px;height:18px;flex:none}
+.mpc h4{margin:20px 0 8px;font-size:15px}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;cursor:pointer}.list li.a{background:rgba(255,255,255,.12)}
+.list i{width:42px;height:42px;border-radius:6px;flex:none}.list b{display:block;font-size:15px;font-weight:600}.list small{color:rgba(255,255,255,.6);font-size:13px}
+.mpn{font-size:12px;color:rgba(255,255,255,.55);margin:12px 0 0}
+#gl{touch-action:none}
+.mt{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px 12px;background:rgba(8,10,12,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s}
+.mtw{width:min(980px,100%);height:min(640px,100%);display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:rgba(13,16,20,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.mtb{flex:none;height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#1b1f25;position:relative}
+.mtb button,.mtb i{width:13px;height:13px;border-radius:50%;border:0;padding:0}.mtb button{background:#ff5f57;cursor:pointer}.mtb i:nth-of-type(1){background:#febc2e}.mtb i:nth-of-type(2){background:#28c840}
+.mtb span{position:absolute;left:0;right:0;text-align:center;color:#8a929c;font-size:13px;pointer-events:none}
+.mtc{flex:1;overflow:auto;padding:14px 18px;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#c9d1d9}
+.mtc .l{white-space:pre-wrap}.mtc .p{color:#5fd38d}
+.mtc input{background:none;border:0;outline:none;color:#f2f2f2;font:inherit;font-size:16px;width:60%;caret-color:#f2f2f2}
+.lost{left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;padding:14px 22px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(22,21,20,.9);color:var(--ink);font:inherit;cursor:pointer}
+#mhost{position:fixed;inset:0;z-index:10;display:none}
+
+/* ---------- OS ---------- */
+.os{position:relative;width:1512px;height:982px;overflow:hidden;background:#0d2630;color:#ececec;font:14px/1.5 Inter,"Noto Sans TC",system-ui,sans-serif;user-select:none;backface-visibility:hidden}
+.os .wp{position:absolute;inset:0}
+.os .wp svg{width:100%;height:100%;display:block}
+.menubar{position:absolute;top:0;left:0;right:0;height:30px;display:flex;align-items:center;gap:20px;padding:0 16px;background:rgba(20,22,28,.38);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);font-size:13.5px;z-index:5000}
+.menubar .logo{display:flex;align-items:center;cursor:pointer;height:30px}
+.menubar .logo svg{width:16px;height:16px}
+.menubar b{font-weight:700}
+.menubar .m{opacity:.9}
+.menubar .sp{flex:1}
+.menubar .st{display:flex;gap:16px;align-items:center}
+.menubar .st svg{width:17px;height:17px;opacity:.95}
+.drop{position:absolute;top:32px;left:10px;width:230px;padding:6px;border-radius:10px;background:rgba(40,42,48,.82);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:6000;display:none}
+.drop.on{display:block}
+.drop button{display:block;width:100%;text-align:left;padding:6px 10px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;cursor:pointer}
+.drop button:hover{background:#2f6fe4}
+.drop hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:5px 6px}
+.widgets{position:absolute;top:50px;right:24px;display:grid;grid-template-columns:170px 170px;gap:16px}
+.wd{height:170px;border-radius:22px;background:rgba(28,30,36,.45);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.08);padding:16px;position:relative}
+.wd.wide{grid-column:span 2}
+.wd .k{font-size:12px;color:rgba(255,255,255,.62)}
+.wd .v{font-size:30px;font-weight:600;line-height:1.1;margin-top:4px}
+.wd svg.clock{position:absolute;inset:14px;width:142px;height:142px}
+.ring{display:flex;gap:16px;align-items:center;margin-top:10px}
+.ring svg{width:84px;height:84px;flex:none}
+.ring p{margin:0;font-size:13px;color:rgba(255,255,255,.75)}
+.ring p b{display:block;font-size:20px;color:#fff}
+.dicons{position:absolute;top:50px;right:400px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.dicon{width:96px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#fff;font:inherit;font-size:12.5px;cursor:pointer;padding:6px;border-radius:8px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.dicon:hover,.dicon:focus-visible{background:rgba(255,255,255,.12);outline:none}
+.dicon svg{width:58px;height:58px}
+.dock{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:6px;padding:7px 9px;height:76px;border-radius:22px;background:rgba(40,42,50,.32);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.14);z-index:5000}
+.dock .sep{width:1px;align-self:stretch;margin:6px 4px;background:rgba(255,255,255,.2)}
+.dk{position:relative;width:60px;height:60px;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 100%;transition:transform .12s}
+.dk svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.dk::after{content:"";position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(255,255,255,.85);opacity:0}
+.dk.open::after{opacity:1}
+.dk .tip{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);padding:4px 10px;border-radius:7px;background:rgba(40,42,48,.9);font-size:12.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.dk:hover .tip{opacity:1}
+.win{position:absolute;display:flex;flex-direction:column;border-radius:12px;background:rgba(30,31,35,.86);backdrop-filter:blur(40px) saturate(1.4);-webkit-backdrop-filter:blur(40px) saturate(1.4);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 .5px rgba(0,0,0,.6);overflow:hidden;animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.win.max{left:0!important;top:30px!important;width:100%!important;height:calc(100% - 30px)!important;border-radius:0}
+.tb{flex:none;height:40px;display:flex;align-items:center;padding:0 14px;gap:8px;cursor:default;touch-action:none;position:relative}
+.tl{display:flex;gap:8px;z-index:2}
+.tl button{width:12.5px;height:12.5px;border-radius:50%;border:0;padding:0;cursor:pointer}
+.tl .c{background:#ff5f57}.tl .n{background:#febc2e}.tl .z{background:#28c840}
+.tb .tt{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;font-size:13.5px;color:rgba(255,255,255,.85);pointer-events:none}
+.wb{flex:1;overflow:auto;user-select:text}
+.pad{padding:8px 28px 28px}
+.split{display:flex;height:100%}
+.side{width:210px;flex:none;padding:6px 10px;background:rgba(255,255,255,.035);border-right:1px solid rgba(255,255,255,.07);overflow:auto}
+.side h6{margin:12px 8px 4px;font-size:11.5px;color:rgba(255,255,255,.45);font-weight:600}
+.side button{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.side button.a{background:rgba(255,255,255,.12)}
+.side button i{width:16px;height:16px;border-radius:4px;flex:none}
+.main{flex:1;overflow:auto;padding:22px 28px}
+h1.t{font-size:30px;line-height:1.1;margin:6px 0 4px;font-weight:700;letter-spacing:-.01em}
+.sub{color:rgba(255,255,255,.58);margin:0 0 18px}
+.wb p{margin:0 0 12px;max-width:62ch;color:rgba(255,255,255,.86)}
+.wb h3{font-size:15px;margin:22px 0 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cell{padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.05)}
+.cell small{display:block;font-size:12px;color:rgba(255,255,255,.5)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips span{padding:3px 10px;border-radius:12px;background:rgba(255,255,255,.08);font-size:12.5px}
+.avatar{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:700;background:conic-gradient(from 200deg,#ff7a45,#ffb36b,#2c8c99,#ff7a45);box-shadow:inset 0 0 0 4px rgba(0,0,0,.25)}
+.hero{display:flex;gap:20px;align-items:center;margin:14px 0 20px}
+.goal{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.goal em{font-style:normal;width:56px;font-size:12px;color:var(--accent);font-weight:600}
+.cover{height:170px;border-radius:14px;display:flex;align-items:flex-end;padding:18px;font-size:44px;font-weight:700;letter-spacing:-.02em;margin-bottom:18px;color:rgba(255,255,255,.95)}
+.tline{border-left:2px solid rgba(255,255,255,.12);padding-left:18px;margin-left:6px}
+.tline div{position:relative;padding-bottom:18px}
+.tline div::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(30,31,35,1)}
+.tline b{display:block;font-size:15px}
+.tline small{color:rgba(255,255,255,.55)}
+.seg{display:inline-flex;padding:3px;border-radius:9px;background:rgba(255,255,255,.07);gap:2px}
+.seg button{padding:6px 14px;border:0;border-radius:7px;background:none;color:inherit;font:inherit;cursor:pointer}
+.seg button.a{background:rgba(255,255,255,.18);font-weight:600}
+.big{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.02em}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.strings{position:relative;height:230px;margin:14px 0;border-radius:12px;background:linear-gradient(90deg,#3a2416,#5a3a24 30%,#4a2e1c);overflow:hidden;cursor:pointer;touch-action:none}
+.strings::before{content:"";position:absolute;right:70px;top:50%;width:120px;height:120px;margin-top:-60px;border-radius:50%;background:#140b06;box-shadow:0 0 0 8px #d9b27c55}
+.str{position:absolute;left:0;right:0;height:2px;background:linear-gradient(#f4e2b8,#a48a5a);box-shadow:0 1px 1px rgba(0,0,0,.5)}
+.str span{position:absolute;left:10px;top:-10px;font-size:11px;color:#f4e2b8;opacity:.75}
+.str.v{animation:vib .5s}
+@keyframes vib{20%{transform:translateY(2px)}40%{transform:translateY(-2px)}60%{transform:translateY(1px)}80%{transform:translateY(-1px)}}
+.chords{display:flex;gap:8px}
+.chords button{width:62px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.chords button:active{background:var(--accent);color:#111}
+.term{background:rgba(12,13,15,.92);font:13.5px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#d6d6d6;padding:12px 16px;height:100%}
+.term .l{white-space:pre-wrap}
+.term .g{color:#5fd38d}
+.term input{background:none;border:0;color:inherit;font:inherit;font-size:16px;outline:none;width:70%}
+.mailrow{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);align-items:center}
+.mailrow em{font-style:normal;width:90px;color:rgba(255,255,255,.5);font-size:13px}
+.mailrow a{color:#7fb6ff}
+.copy{margin-left:auto;padding:4px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:none;color:inherit;font:inherit;font-size:12.5px;cursor:pointer}
+.note{font-size:12px;color:rgba(255,255,255,.45);margin-top:16px}
+/* 手機版 */
+.os.mobile{width:100vw;height:100vh;height:100dvh}
+.os.mobile .widgets,.os.mobile .dicons{display:none}
+.os.mobile .menubar .m{display:none}
+.os.mobile .win{left:8px!important;top:38px!important;width:calc(100vw - 16px)!important;height:calc(100% - 130px)!important}
+.os.mobile .dock{height:64px;gap:4px;padding:6px}
+.os.mobile .dk{width:42px;height:42px}
+.os.mobile .dock .sep,.os.mobile .dk .tip{display:none}
+.os.mobile .side{width:130px}
+.os.mobile .grid2{grid-template-columns:1fr}
+@media(prefers-reduced-motion:reduce){.win{animation:none}.hint b{animation:none}}
+@media(max-width:600px){.story{left:12px;bottom:16px;width:calc(100vw - 24px)}.story p{font-size:16px}.brand{left:16px;top:16px}}
+</style>
+</head>
+<body>
+<div id="css"></div>
+<canvas id="gl"></canvas>
+<div class="vig" id="vig"></div>
+<div id="loading" role="status" aria-label="開機中"><pre id="bootlog"></pre><div class="bbar"><i id="bootbar"></i></div><div class="bpct" id="bootpct">000</div></div>
+<div class="ui brand" id="brand">楊森洛 Alessandro<small>Marine Engineer · Barista · Fingerstyle</small></div>
+<div class="ui story" id="story">
+  <p id="line"></p>
+  <div class="nav"><div class="dots" id="dots"></div><button class="btn" id="skipB">跳過</button><button class="btn pri" id="nextB">下一步 →</button></div>
+</div>
+<button class="ui enterp hidden" id="enterP"><b>點擊進入</b><span>Click to enter</span></button>
+<div class="ui hint hidden" id="hint"><b></b>拖曳轉視角，請自由探索</div>
+<div class="ui hctl hidden" id="hctl" aria-label="桌子高度"><span>桌高</span><button id="hdn" aria-label="降低">▼</button><b id="hval">74 cm</b><button id="hup" aria-label="升高">▲</button><button data-h="7.4">坐姿</button><button data-h="11.2">站姿</button><button id="hsT" class="a" aria-label="顯示提示">?</button></div>
+<div id="hs" class="hs"></div>
+<div class="mp hidden" id="mp" role="dialog" aria-label="音樂播放器" aria-hidden="true"><div class="mpc">
+<button class="mpx" id="mpX" aria-label="關閉播放器"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="art" id="mpArt"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/><circle cx="6.5" cy="18" r="2.5" fill="rgba(255,255,255,.85)"/><circle cx="17.5" cy="16" r="2.5" fill="rgba(255,255,255,.85)"/></svg></div>
+<div class="mpt"><b id="mpT"></b><span id="mpA"></span></div>
+<input type="range" id="mpS" min="0" max="1000" value="0" aria-label="播放進度"><div class="tm"><span id="mpC">0:00</span><span id="mpD">0:00</span></div>
+<div class="ctl"><button id="mpP" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M11 6v12L3 12zM21 6v12l-8-6z"/></svg></button><button id="mpPl" class="big" aria-label="播放或暫停"></button><button id="mpN" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M13 6v12l8-6zM3 6v12l8-6z"/></svg></button></div>
+<div class="vol"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg><input type="range" id="mpV" min="0" max="100" value="80" aria-label="音量"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+<h4>播放清單</h4><ol class="list" id="mpL"></ol>
+<p class="mpn">歌曲還沒加入，現在播放的是用程式彈的示範曲。</p>
+</div></div>
+<div class="mt hidden" id="mt" role="dialog" aria-label="MacBook 終端機"><div class="mtw"><div class="mtb"><button id="mtX" aria-label="關閉終端機"></button><i></i><i></i><span>alessandro — zsh — 80×24</span></div><div class="mtc"><div id="mtOut"></div><div class="l p">alessandro@macbook ~ % <input id="mtIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="輸入指令"></div></div></div></div>
+<div id="mhost"></div>
+
+<!-- 電腦裡的作業系統 -->
+<div class="os" id="os">
+  <div class="wp" id="wp"></div>
+  <div class="menubar">
+    <span class="logo" id="logo" aria-label="選單"><svg viewBox="0 0 16 16"><circle cx="8" cy="3.2" r="1.8" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M8 5v9M4.5 7.5h7M2.5 10.5c.6 2.4 2.8 3.5 5.5 3.5s4.9-1.1 5.5-3.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+    <b id="appname">Finder</b><span class="m">檔案</span><span class="m">編輯</span><span class="m">顯示</span><span class="m">視窗</span><span class="m">說明</span>
+    <span class="sp"></span>
+    <span class="st"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.5" fill="#fff"/></svg><svg viewBox="0 0 28 16"><rect x="1" y="2" width="22" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/><rect x="3" y="4" width="15" height="8" rx="2" fill="#fff"/><rect x="24.5" y="6" width="2" height="4" rx="1" fill="#fff" fill-opacity=".6"/></svg><span id="mclock"></span></span>
+  </div>
+  <div class="drop" id="drop">
+    <button data-app="about">關於這台電腦</button>
+    <button data-app="term">開啟終端機</button>
+    <hr>
+    <button id="leave">回到書桌</button>
+  </div>
+  <div class="widgets">
+    <div class="wd"><svg class="clock" viewBox="0 0 100 100" id="aclock"></svg></div>
+    <div class="wd"><div class="k">台北</div><div class="v" id="dclock"></div><div class="k" id="ddate" style="margin-top:6px"></div></div>
+    <div class="wd wide"><div class="k">輪班節奏</div>
+      <div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="#ff7a45" stroke-width="10" stroke-dasharray="106.8 213.6" transform="rotate(-90 42 42)" stroke-linecap="round"/><circle cx="42" cy="42" r="34" fill="none" stroke="#4cc3cf" stroke-width="10" stroke-dasharray="102 213.6" stroke-dashoffset="-109" transform="rotate(-90 42 42)" stroke-linecap="round"/></svg>
+      <p><b>35on/35off</b></p></div></div>
+  </div>
+  <div class="dicons">
+    <button class="dicon" data-app="resume"><svg viewBox="0 0 58 58"><path d="M12 4h24l12 12v38H12z" fill="#f4f4f4"/><path d="M36 4v12h12" fill="#d8d8d8"/><rect x="12" y="34" width="36" height="12" fill="#e5483b"/><text x="30" y="43.5" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter">PDF</text><path d="M18 22h18M18 27h22" stroke="#bbb" stroke-width="2"/></svg>履歷.pdf</button>
+    <button class="dicon" data-app="proj"><svg viewBox="0 0 58 58"><path d="M4 14a4 4 0 0 1 4-4h14l5 5h23a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#3d8fdc"/><path d="M4 21h50v25a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#5aaaf0"/></svg>作品集</button>
+    <button class="dicon" data-app="guitar"><svg viewBox="0 0 58 58"><rect x="6" y="6" width="46" height="46" rx="6" fill="#222"/><circle cx="29" cy="29" r="15" fill="#d9b27c"/><circle cx="29" cy="29" r="5" fill="#222"/></svg>練習錄音</button>
+  </div>
+  <div id="wins"></div>
+  <div class="dock" id="dock"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/renderers/CSS3DRenderer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/libs/meshopt_decoder.js"></script>
+<script>
+{
+const osEl=document.getElementById('os');
+const $=s=>document.querySelector(s)||osEl.querySelector(s),$$=s=>[...document.querySelectorAll(s),...(osEl.isConnected?[]:osEl.querySelectorAll(s))];
+
+/* ================= 作業系統 ================= */
+// 桌布：黃昏海面與遠方風機
+(()=>{let t='';for(const[x,s]of[[980,1],[1080,.8],[1170,.65],[1245,.55],[1310,.45],[860,.7]]){const h=150*s,y=640-h,r=46*s;t+=`<g stroke="#2a1f2e" stroke-width="${2.6*s}" stroke-linecap="round" opacity="${.5+s*.4}"><path d="M${x} 640V${y}"/>${[0,120,240].map(a=>`<path d="M${x} ${y}l${(r*Math.sin((a+20)*Math.PI/180)).toFixed(1)} ${(-r*Math.cos((a+20)*Math.PI/180)).toFixed(1)}"/>`).join('')}</g>`}
+let w='';for(let i=0;i<14;i++){const y=660+i*i*1.9+i*6,a=.05+i*.012;w+=`<path d="M0 ${y}${Array.from({length:17},(_,k)=>` Q${k*95+47} ${y+(k%2?-4:4)*(1+i*.25)} ${k*95+95} ${y}`).join('')}" stroke="rgba(255,214,170,${a})" stroke-width="${1+i*.15}" fill="none"/>`}
+$('#wp').innerHTML=`<svg viewBox="0 0 1512 982" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243f"/><stop offset=".45" stop-color="#5a3c5e"/><stop offset=".72" stop-color="#d9775a"/><stop offset=".9" stop-color="#f6b878"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f5a"/><stop offset=".35" stop-color="#173a4a"/><stop offset="1" stop-color="#06161d"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#fff3d6"/><stop offset=".25" stop-color="#ffd59a"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient></defs><rect width="1512" height="640" fill="url(#sky)"/><circle cx="420" cy="628" r="260" fill="url(#sun)" opacity=".85"/><circle cx="420" cy="628" r="46" fill="#fff0cf"/>${t}<rect y="640" width="1512" height="342" fill="url(#sea)"/><path d="M300 642h240l-40 300H340z" fill="#ffcf8f" opacity=".16"/>${w}</svg>`})();
+
+const IC={
+ about:'<svg viewBox="0 0 60 60"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a62"/><stop offset="1" stop-color="#f05a2a"/></linearGradient></defs><rect x="2" y="2" width="56" height="56" rx="13" fill="url(#ga)"/><circle cx="30" cy="24" r="9" fill="#fff6ef"/><path d="M13 48c2.5-9 9-13 17-13s14.5 4 17 13" fill="#fff6ef"/></svg>',
+ proj:'<svg viewBox="0 0 60 60"><defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc1ff"/><stop offset="1" stop-color="#2479d8"/></linearGradient></defs><rect x="2" y="2" width="56" height="56" rx="13" fill="url(#gp)"/><path d="M14 20a3 3 0 0 1 3-3h9l3 3h14a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z" fill="#e8f4ff"/><path d="M14 25h32v15a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z" fill="#fff"/></svg>',
+ resume:'<svg viewBox="0 0 60 60"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ec7c1"/><stop offset="1" stop-color="#16807e"/></linearGradient></defs><rect x="2" y="2" width="56" height="56" rx="13" fill="url(#gr)"/><circle cx="30" cy="30" r="14" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="30" cy="30" r="4" fill="#fff"/><path d="M30 12v8M30 40v8M12 30h8M40 30h8M17 17l5.5 5.5M37.5 37.5L43 43M43 17l-5.5 5.5M22.5 37.5L17 43" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>',
+ coffee:'<svg viewBox="0 0 60 60"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a26b47"/><stop offset="1" stop-color="#5b3721"/></linearGradient></defs><rect x="2" y="2" width="56" height="56" rx="13" fill="url(#gc)"/><path d="M15 26h24v8a12 12 0 0 1-24 0z" fill="#fff6ec"/><path d="M39 28h3.5a5 5 0 0 1 0 10H39" fill="none" stroke="#fff6ec" stroke-width="3"/><ellipse cx="27" cy="26" rx="12" ry="2.6" fill="#c98a55"/><path d="M22 13c-2.5 3.5 2.5 4.5 0 8M29 13c-2.5 3.5 2.5 4.5 0 8" stroke="#fff6ec" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></svg>',
+ guitar:'<svg viewBox="0 0 60 60"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#151518"/></linearGradient></defs><rect x="2" y="2" width="56" height="56" rx="13" fill="url(#gg)"/><path d="M38 14l6 6-9 9" stroke="#d9b27c" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M27 25c-3-1-7 0-9 3-2 2-1 5-3 7s-3 6 1 9 7 3 9 1 5-1 7-3 4-6 3-9" fill="#e7b46d"/><circle cx="25.5" cy="35.5" r="3.4" fill="#1b1b1e"/></svg>',
+ term:'<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="13" fill="#1d1e21" stroke="#3a3c40"/><path d="M15 22l8 7-8 7" stroke="#e8e8e8" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 38h15" stroke="#e8e8e8" stroke-width="3.6" stroke-linecap="round"/></svg>',
+ mail:'<svg viewBox="0 0 60 60"><defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4ff"/><stop offset="1" stop-color="#1b6fe0"/></linearGradient></defs><rect x="2" y="2" width="56" height="56" rx="13" fill="url(#gm)"/><rect x="12" y="18" width="36" height="25" rx="3" fill="#fff"/><path d="M13 20l17 13 17-13" fill="none" stroke="#1b6fe0" stroke-width="2.6"/></svg>',
+ trash:'<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="13" fill="rgba(255,255,255,.12)"/><path d="M18 20h24l-2.5 26h-19z" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 20h28M25 16h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M26 25v16M34 25v16" stroke="#fff" stroke-width="1.8" opacity=".7"/></svg>'
+};
+
+const PROJ=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const APPS={
+ about:{n:'關於我',w:640,h:600,html:()=>`<div class="pad">
+  <div class="hero"><div class="avatar">森</div><div><h1 class="t">楊森洛 Alessandro</h1><p class="sub" style="margin:0">輪機工程師 · Barista · Fingerstyle · 台灣</p></div></div>
+  <p>我在 CDWE 工作，參與台灣的離岸風電專案。工作的地方是一艘叫 Green Jade 的全迴旋大型浮吊船。</p>
+  <p>下船之後，我有很多興趣。這台電腦裡放的就是那些東西。</p>
+  <div class="grid2" style="margin-top:16px"><div class="cell"><small>公司</small>CDWE · 離岸風電</div><div class="cell"><small>船</small>Green Jade</div></div>
+  <h3>3D 模型來源</h3><p class="note" style="margin-top:0">Meshcaster Semi-Acoustic Guitar by Fredrik Johansen (CC BY 4.0)<br>Flipper Zero by blazitt (CC BY 4.0)<br>iPhone 17 Pro Max by MajdyModels (CC BY 4.0)<br>Tesla Bot by donalleniii (CC BY-NC 4.0)<br>Carpet Fluffy by polybean (CC BY 4.0)<br>Coffee Machine by hakangztk (CC BY 4.0)<br>Caffè Latte Cup by Clo7er (CC BY 4.0)<br>Projector Screen by Mehdi Shahsavan (CC BY 4.0)<br>Marshall STANMORE III by snrnsrk5 (CC BY-SA 4.0)<br>Wrinkly Chair by AtTheSpeedOf (CC BY 4.0)<br>Tall Potted House Plant by DevonCarlson (CC BY 4.0)<br>Several Folders by janexx (CC BY 4.0)<br>Books Magazines by SPACESCAN (CC BY 4.0)<br>Variety of Books by VR.Space (CC BY 4.0)<br>Knob1 Mechanical Keyboard by eltayerkebulan (CC BY 4.0)<br>Gibson Les Paul and Marshall amp by drcrazzie (CC BY 4.0)<br>Violin by Virtual Museums of Małopolska (CC0)<br>皆來自 Sketchfab</p><p class="note">文字是初稿，可以隨時換成你自己的話。</p></div>`},
+ proj:{n:'作品',w:860,h:600,html:()=>`<div class="split"><div class="side"><h6>專案</h6>${PROJ.map((p,i)=>`<button data-p="${i}" class="${i?'':'a'}"><i style="background:linear-gradient(135deg,${p.c})"></i>${esc(p.n)}</button>`).join('')}</div><div class="main" id="pmain"></div></div>`,init:w=>{const m=w.querySelector('#pmain');if(!PROJ.length){m.innerHTML='<h1 class="t">作品集</h1><p class="sub">整理中，敬請期待。</p>';return}const show=i=>{const p=PROJ[i];m.innerHTML=`<div class="cover" style="background:linear-gradient(135deg,${p.c})">${esc(p.g)}</div><h1 class="t">${esc(p.n)}</h1><div class="chips">${p.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(p.d)}</p>${p.u?`<p><a href="${p.u}" style="color:#7fb6ff">前往 Instagram</a></p>`:''}`;w.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('a',+b.dataset.p===i))};w.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(+b.dataset.p));show(0)}},
+ resume:{n:'經歷',w:620,h:580,html:()=>`<div class="pad"><h1 class="t">經歷與技能</h1><p class="sub">海上的工作，和陸上帶得走的能力</p>
+  <div class="tline"><div><b>輪機工程師（培訓中）</b><small>CDWE · Green Jade · 台灣離岸風電</small><p style="margin-top:6px">35/35 輪班，在機艙裡學系統、學保養，也學怎麼把紀錄做得又快又準。</p></div><div><b>Barista</b><small>咖啡</small></div></div>
+  <h3>輪機</h3><div class="chips"><span>Marine Engineering</span><span>機艙紀錄</span><span>P&amp;ID 判讀</span></div>
+  <h3>辦公與設計</h3><div class="chips"><span>Excel 進階</span><span>Microsoft Office</span><span>Adobe</span><span>Notion</span></div>
+  <h3>程式與 AI</h3><div class="chips"><span>LINE Bot</span><span>ComfyUI</span><span>Kohya SS</span><span>自動化工具</span></div></div>`},
+ coffee:{n:'咖啡',w:560,h:560,html:()=>`<div class="pad"><h1 class="t">今天喝什麼</h1><p class="sub">Barista 的日常：先決定比例，其他交給手感。</p>
+  <div class="seg" id="meth"><button data-m="0" class="a">手沖</button><button data-m="1">濃縮</button><button data-m="2">冷萃</button></div>
+  <h3>咖啡粉 <span id="dv">18</span> g</h3><input type="range" id="dose" min="8" max="40" value="18">
+  <div class="grid2" style="margin-top:18px"><div class="cell"><small id="ol">注水量</small><div class="big" id="out">288</div><small id="ou">ml</small></div><div class="cell"><small>比例 / 時間</small><div style="font-size:22px;font-weight:600;margin-top:6px" id="rt">1 : 16</div><small id="tm">約 3 分鐘</small></div></div>
+  <p class="note">常見的起始比例，依豆子和口味微調。</p></div>`,init:w=>{const M=[{r:16,l:'注水量',u:'ml',tm:'約 2 分 30 秒到 3 分鐘'},{r:2,l:'萃取液重',u:'g',tm:'約 25 到 30 秒'},{r:8,l:'冷水量',u:'ml',tm:'冷藏 12 到 16 小時'}];let m=0;const d=w.querySelector('#dose');const up=()=>{const x=M[m],g=+d.value;w.querySelector('#dv').textContent=g;w.querySelector('#out').textContent=g*x.r;w.querySelector('#ou').textContent=x.u;w.querySelector('#ol').textContent=x.l;w.querySelector('#rt').textContent='1 : '+x.r;w.querySelector('#tm').textContent=x.tm};d.oninput=up;w.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=+b.dataset.m;w.querySelectorAll('[data-m]').forEach(c=>c.classList.toggle('a',c===b));up()});up()}},
+ guitar:{n:'吉他',w:620,h:540,html:()=>`<div class="pad"><h1 class="t">撥一下</h1><p class="sub">點弦或按住拖過去刷弦，下面可以直接刷和弦。</p>
+  <div class="strings" id="strs">${['E','A','D','G','B','e'].map((s,i)=>`<div class="str" data-s="${i}" style="top:${200-i*34}px;height:${3.4-i*.4}px"><span>${s}</span></div>`).join('')}</div>
+  <div class="chords">${['G','C','D','Em','Am'].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div></div>`,init:w=>{
+  const base=[82.41,110,146.83,196,246.94,329.63],CH={G:[3,2,0,0,0,3],C:[-1,3,2,0,1,0],D:[-1,-1,0,2,3,2],Em:[0,2,2,0,0,0],Am:[-1,0,2,2,1,0]};
+  const S=w.querySelectorAll('.str');let down=false,last=-1;
+  const hit=(i,f=0)=>{if(f<0)return;pluck(base[i]*2**(f/12));const e=S[i];e.classList.remove('v');void e.offsetWidth;e.classList.add('v')};
+  const box=w.querySelector('#strs');
+  const at=e=>{const r=box.getBoundingClientRect(),k=r.height/230,y=(e.clientY-r.top)/k;let b=-1,bd=18;S.forEach((s,i)=>{const d=Math.abs(200-i*34-y);if(d<bd){bd=d;b=i}});return b};
+  box.addEventListener('pointerdown',e=>{down=true;box.setPointerCapture(e.pointerId);last=at(e);if(last>=0)hit(last)});
+  box.addEventListener('pointermove',e=>{if(!down)return;const s=at(e);if(s>=0&&s!==last){hit(s);last=s}});
+  box.addEventListener('pointerup',()=>{down=false;last=-1});
+  w.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>CH[b.dataset.c].forEach((f,i)=>setTimeout(()=>hit(i,f),i*28)))}},
+ term:{n:'終端機',w:620,h:400,html:()=>`<div class="term" id="tt"><div id="tout"></div><div class="l"><span class="g">alessandro@green-jade</span> ~ % <input id="tin" autocomplete="off" spellcheck="false" aria-label="輸入指令"></div></div>`,init:w=>{
+  const out=w.querySelector('#tout'),inp=w.querySelector('#tin');const say=(t,c)=>{const d=document.createElement('div');d.className='l'+(c?' '+c:'');d.textContent=t;out.appendChild(d)};
+  const C={help:'指令：whoami  ship  ls  coffee  guitar  goals  date  clear',whoami:'楊森洛 Alessandro Yang｜輪機工程師｜Barista｜Fingerstyle',ship:'Green Jade｜台灣離岸風電｜35 天上船 / 35 天下船',ls:'履歷.pdf  作品/  練習錄音/  咖啡比例.txt',coffee:'研磨中... 萃取中... 好了，請慢用。',guitar:'拇指穩住低音，旋律交給其他手指。',goals:'1. Chief Engineer\n2. 自己的咖啡店\n3. Fingerstyle 上台','sudo make coffee':'好的，雙份濃縮馬上來。'};
+  say('Last login: 剛剛 on ttys001');say('輸入 help 看看能做什麼。');
+  w.querySelector('#tt').onclick=()=>inp.focus({preventScroll:true});
+  inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=inp.value.trim();inp.value='';say('alessandro@green-jade ~ % '+v);if(!v)return;if(v==='clear'){out.innerHTML='';return}if(v==='date'){say(new Date().toLocaleString('zh-TW'));return}say(C[v.toLowerCase()]||('zsh: command not found: '+v))})}},
+ mail:{n:'聯絡',w:560,h:420,html:()=>`<div class="pad"><h1 class="t">來打聲招呼</h1><p class="sub">在海上時回覆會慢一點，休假時很快。</p>
+  <div class="mailrow"><em>Instagram</em><a href="https://www.instagram.com/iwctw_definitely/">@iwctw_definitely</a><button class="copy" data-copy="@iwctw_definitely">複製</button></div>
+  <div class="mailrow"><em>Email</em><span>yangsenluo11@gmail.com</span><button class="copy" data-copy="yangsenluo11@gmail.com">複製</button></div>
+  </div>`,init:w=>w.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已複製'}catch(e){b.textContent='請手動複製'}setTimeout(()=>b.textContent='複製',1600)})}
+};
+const DOCK=['about','proj','resume','coffee','guitar','term','mail'];
+$('#dock').innerHTML=DOCK.map(id=>`<button class="dk" data-app="${id}" aria-label="${APPS[id].n}">${IC[id]}<span class="tip">${APPS[id].n}</span></button>`).join('')+'<span class="sep"></span><button class="dk" aria-label="垃圾桶">'+IC.trash+'<span class="tip">垃圾桶</span></button>';
+let z=10,cnt=0;
+const isMob=()=>osEl.classList.contains('mobile');
+const scaleK=()=>{const r=osEl.getBoundingClientRect();return r.width/osEl.offsetWidth||1};
+function openApp(id){
+  $('#drop').classList.remove('on');
+  let w=document.getElementById('w-'+id);
+  if(w){w.style.display='';w.style.zIndex=++z;$('#appname').textContent=APPS[id].n;return}
+  const a=APPS[id];w=document.createElement('section');w.className='win';w.id='w-'+id;
+  const W=osEl.offsetWidth,H=osEl.offsetHeight,o=(cnt++%6)*30;
+  w.style.width=a.w+'px';w.style.height=a.h+'px';
+  w.style.left=Math.max(16,Math.min(W-a.w-16,190+o))+'px';w.style.top=Math.max(40,Math.min(H-a.h-96,70+o))+'px';w.style.zIndex=++z;
+  w.innerHTML=`<div class="tb"><div class="tl"><button class="c" aria-label="關閉"></button><button class="n" aria-label="縮到最小"></button><button class="z" aria-label="放大"></button></div><div class="tt">${a.n}</div></div><div class="wb">${a.html()}</div>`;
+  $('#wins').appendChild(w);
+  w.addEventListener('pointerdown',()=>{w.style.zIndex=++z;$('#appname').textContent=a.n});
+  w.querySelector('.c').onclick=e=>{e.stopPropagation();w.remove();syncDock();$('#appname').textContent='Finder'};
+  w.querySelector('.n').onclick=e=>{e.stopPropagation();w.style.display='none'};
+  w.querySelector('.z').onclick=e=>{e.stopPropagation();w.classList.toggle('max')};
+  const tb=w.querySelector('.tb');let sx,sy,ox,oy,dr=false;
+  tb.addEventListener('pointerdown',e=>{if(e.target.closest('button')||isMob()||w.classList.contains('max'))return;dr=true;sx=e.clientX;sy=e.clientY;ox=w.offsetLeft;oy=w.offsetTop;tb.setPointerCapture(e.pointerId)});
+  tb.addEventListener('pointermove',e=>{if(!dr)return;const k=scaleK();w.style.left=Math.max(-a.w+120,Math.min(osEl.offsetWidth-120,ox+(e.clientX-sx)/k))+'px';w.style.top=Math.max(30,Math.min(osEl.offsetHeight-80,oy+(e.clientY-sy)/k))+'px'});
+  tb.addEventListener('pointerup',()=>dr=false);
+  tb.addEventListener('dblclick',()=>w.classList.toggle('max'));
+  a.init&&a.init(w);syncDock();$('#appname').textContent=a.n;
+}
+function syncDock(){$$('.dk[data-app]').forEach(b=>b.classList.toggle('open',!!document.getElementById('w-'+b.dataset.app)))}
+osEl.addEventListener('click',e=>{const b=e.target.closest('[data-app]');if(b)openApp(b.dataset.app);else if(!e.target.closest('#logo,#drop'))$('#drop').classList.remove('on')});
+$('#logo').onclick=()=>$('#drop').classList.toggle('on');
+// Dock 放大效果
+const dock=$('#dock');
+dock.addEventListener('pointermove',e=>{if(isMob())return;const k=scaleK();$$('.dk').forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2))/k,s=1+.55*Math.max(0,1-d/130);b.style.transform=`scale(${s})`})});
+dock.addEventListener('pointerleave',()=>$$('.dk').forEach(b=>b.style.transform=''));
+// 時鐘
+(()=>{let t='<circle cx="50" cy="50" r="48" fill="#f7f5f0"/>';for(let i=0;i<12;i++){const a=i*Math.PI/6;t+=`<text x="${50+38*Math.sin(a)}" y="${54+38*-Math.cos(a)}" font-size="9" font-family="Inter" font-weight="600" text-anchor="middle" fill="#222">${i||12}</text>`}
+t+='<g id="hh"><path d="M50 50V28" stroke="#222" stroke-width="3.4" stroke-linecap="round"/></g><g id="mm"><path d="M50 50V16" stroke="#222" stroke-width="2.4" stroke-linecap="round"/></g><g id="ss"><path d="M50 58V14" stroke="#ff7a45" stroke-width="1"/></g><circle cx="50" cy="50" r="2.6" fill="#ff7a45"/>';$('#aclock').innerHTML=t})();
+function tick(){const d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
+  $('#hh').setAttribute('transform',`rotate(${(h%12+m/60)*30} 50 50)`);$('#mm').setAttribute('transform',`rotate(${(m+s/60)*6} 50 50)`);$('#ss').setAttribute('transform',`rotate(${s*6} 50 50)`);
+  const hm=d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});$('#dclock').textContent=hm;
+  $('#ddate').textContent=d.toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'});
+  $('#mclock').textContent=d.toLocaleDateString('zh-TW',{month:'numeric',day:'numeric',weekday:'short'})+' '+hm}
+tick();setInterval(tick,1000);
+// 吉他聲音（Karplus-Strong）
+let AC=null;
+function pluck(f){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const sr=AC.sampleRate,N=Math.round(sr/f),L=Math.floor(sr*2.4),buf=AC.createBuffer(1,L,sr),y=buf.getChannelData(0);for(let i=0;i<N;i++)y[i]=Math.random()*2-1;for(let i=N;i<L;i++)y[i]=.996*.5*(y[i-N]+y[i-N+1]);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=.28;s.buffer=buf;s.connect(g).connect(AC.destination);s.start()}catch(e){}}
+openApp('about');
+
+/* ================= CMD 開機畫面 ================= */
+function boot(){return new Promise(done=>{
+  const el=$('#bootlog'),box=$('#loading'),fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let fin=false;const finish=()=>{fin=true};box.addEventListener('click',finish);addEventListener('keydown',finish,{once:true});
+  const hx=n=>Array.from({length:n},()=>(Math.random()*256|0).toString(16).padStart(2,'0')).join(' ');
+  const W=['init','mount','probe','link','spawn','load','sync','map','alloc','verify','bind','patch'],D=['/dev/desk0','gpu.core','net.sat','audio.hw','sensor.bus','kern.mod','vfs.cache','io.uart','dock.ctl','fs.root'];
+  const lines=[];const MAX=Math.ceil(innerHeight/15);
+  const add=(t,c='')=>{lines.push(`<span class="${c}">${t}</span>`);if(lines.length>MAX)lines.shift();el.innerHTML=lines.join('\n')+'<span class="cur"></span>'};
+  const wait=ms=>new Promise(r=>setTimeout(r,fin||fast?0:ms));
+  (async()=>{
+    add('ALESSANDRO.OS  build 35.35  //  x86_64-ocean','h');add('');
+    let t=0;const t0=performance.now();let shown=0;
+    for(let i=0;;i++){
+      t+=Math.random()*.004;
+      if(Math.random()<.18)add(`0x${(Math.random()*1e8|0).toString(16).padStart(8,'0')}  ${hx(16)}`,'d');
+      else add(`[${t.toFixed(6).padStart(12)}] ${W[i%W.length]} ${D[(i*7)%D.length]} ${'.'.repeat(4+(i*3)%14)} <span class="ok">ok</span>`);
+      const pr=fin?1:(window.__prog?window.__prog():1);shown=Math.max(shown,Math.min(pr,(performance.now()-t0)/2500));
+      $('#bootbar').style.width=(shown*100)+'%';$('#bootpct').textContent=String(Math.round(shown*100)).padStart(3,'0');
+      if(shown>=1||performance.now()-t0>30000)break;await wait(28);
+    }
+    add('');add('ACCESS GRANTED','big');add('welcome back, alessandro_','ok');
+    await wait(900);box.style.opacity=0;setTimeout(()=>{box.remove();done()},700);
+  })();
+})}
+
+/* ================= 3D 工作室 ================= */
+const story=$('#story'),hint=$('#hint'),brand=$('#brand'),vig=$('#vig'),mhost=$('#mhost'),hctl=$('#hctl');
+const LINES=['嘿，你闖進我的房間了！我是楊森洛，叫我 Alessandro 就好。','我平常是海上的輪機工程師，在離岸風電的環海翡翠輪上工作。後面那位是我的機器人室友，他從來不付房租。','這張升降桌是我的工作核心，坐著站著都能工作。','這是我的咖啡角。曾經是路易莎咖啡的店長，咖啡魂從沒熄過，架上放的是我平常在玩的東西。','有時間就交給這把吉他，fingerstyle 是每天的儀式感。','好啦，我就介紹到這！房間裡藏了幾個彩蛋，跟著亮點看看吧。'];
+let ok=!!(window.THREE&&THREE.CSS3DRenderer);
+try{if(ok){const c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}}catch(e){ok=false}
+if(!ok){boot();story.remove();brand.remove();vig.remove();hctl.remove();$('#gl').remove();osEl.classList.add('mobile');mhost.style.display='block';mhost.appendChild(osEl);$('#leave').style.display='none'}
+else{
+const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z);
+const canvas=$('#gl');
+const R=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+const LOWMEM=(matchMedia('(pointer:coarse)').matches||innerWidth<760);R.setPixelRatio(Math.min(devicePixelRatio,LOWMEM?1.5:2));R.setSize(innerWidth,innerHeight);R.setClearColor(0,0);
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.9;
+R.shadowMap.enabled=true;R.shadowMap.type=T.VSMShadowMap;
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();const m=document.createElement('button');m.className='ui lost';m.textContent='這台裝置的顯示記憶體不足，點這裡重新載入';m.onclick=()=>location.reload();document.body.appendChild(m)});
+const CR=new T.CSS3DRenderer();CR.setSize(innerWidth,innerHeight);$('#css').appendChild(CR.domElement);
+const S=new T.Scene(),CS=new T.Scene();
+S.fog=new T.Fog(0x1b1a19,62,140);
+const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;
+const cam=new T.PerspectiveCamera(35,innerWidth/innerHeight,.1,220);
+
+const Mt=(c,r=.6,m=0,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m,envMapIntensity:.22},o));
+const Em=c=>new T.MeshBasicMaterial({color:c,toneMapped:false});
+const mesh=(g,m,p=S,x=0,y=0,z=0,sh=true)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;p.add(o);return o};
+const RB=(w,h,d,r=.04,s=4)=>new T.RoundedBoxGeometry(w,h,d,s,Math.min(r,w/2-.001,h/2-.001,d/2-.001));
+const grp=(p=S,x=0,y=0,z=0,ry=0)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);return g};
+const lathe=(pts,seg=48)=>new T.LatheGeometry(pts.map(([a,b])=>new T.Vector2(a,b)),seg);
+const rod=(a,b,r,m,p=S)=>{const d=b.clone().sub(a),o=mesh(new T.CylinderGeometry(r,r,d.length(),16),m,p);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return o};
+const cvTex=(w,h,fn,rep)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(...rep)}t.userData.c=c;return t};
+const glow=(w,h,col,op)=>new T.MeshBasicMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:op,toneMapped:false,map:cvTex(128,128,(g,W)=>{const r=g.createRadialGradient(W/2,W/2,0,W/2,W/2,W/2);r.addColorStop(0,col);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,W,W)})});
+
+const black=Mt(0x18191b,.35,.6),alu=Mt(0xb9bcc0,.3,.9),chrome=Mt(0xdfe2e6,.15,1);
+
+// 光
+S.add(new T.HemisphereLight(0xfff1e0,0x2a2420,.28));
+const key=new T.DirectionalLight(0xfff0dd,1.05);key.position.set(-14,30,22);key.castShadow=true;
+key.shadow.mapSize.set(LOWMEM?1024:2048,LOWMEM?1024:2048);Object.assign(key.shadow.camera,{left:-24,right:24,top:20,bottom:-6,near:5,far:80});key.shadow.radius=10;key.shadow.blurSamples=16;key.shadow.bias=-.0005;S.add(key);
+const rim=new T.DirectionalLight(0xc9d6ff,.18);rim.position.set(14,16,-10);S.add(rim);
+
+// 房間：乾淨的地板與牆
+mesh(new T.PlaneGeometry(140,140),Mt(0x161514,.9),S,0,0,0,false).rotation.x=-Math.PI/2;
+mesh(new T.PlaneGeometry(140,60),Mt(0x262423,.96),S,0,30,-7,false);
+{const wm=Mt(0x242220,.96);const L=mesh(new T.PlaneGeometry(80,60),wm,S,-30,30,33,false);L.rotation.y=Math.PI/2;const Rw=mesh(new T.PlaneGeometry(80,60),wm,S,31,30,33,false);Rw.rotation.y=-Math.PI/2}
+const RUG=grp(S,1.5,.01,5.6,0);
+const wash=mesh(new T.PlaneGeometry(30,16),glow(30,16,'rgba(255,150,80,1)',.7),S,0,9,-6.95,false);
+const floorGlow=mesh(new T.PlaneGeometry(22,12),glow(22,12,'rgba(255,140,70,1)',.28),S,0,.04,-2.5,false);floorGlow.rotation.x=-Math.PI/2;
+
+/* ---------- 升降桌 ---------- */
+const LX=6.4;let deskH=7.4,deskT=7.4,dir=0;
+for(const x of[-LX,LX]){mesh(RB(.95,.3,7,.12),black,S,x,.15,0);mesh(RB(1.0,4.6,.76,.08),black,S,x,2.6,0)}
+const DG=grp(S,0,deskH,0);
+const oak=cvTex(1024,1024,(g,w,h)=>{g.fillStyle='#b58a5c';g.fillRect(0,0,w,h);for(let i=0;i<220;i++){const y=Math.random()*h;g.strokeStyle=`rgba(${Math.random()<.5?'90,55,25':'215,175,125'},${Math.random()*.14})`;g.lineWidth=.5+Math.random()*2.2;g.beginPath();const f=.002+Math.random()*.005,amp=2+Math.random()*8,ph=Math.random()*9;for(let x=0;x<=w;x+=8)g.lineTo(x,y+Math.sin(x*f+ph)*amp);g.stroke()}},[2,1]);
+mesh(RB(16,.36,7.6,.14,6),Mt(0xffffff,.55,0,{map:oak}),DG,0,-.18,0);
+mesh(RB(13.6,.3,.6,.05),black,DG,0,-.52,-1.4);
+for(const x of[-LX,LX]){mesh(RB(1.0,.3,6.6,.05),black,DG,x,-.5,0);mesh(RB(.84,8.6,.6,.06),Mt(0x26272a,.35,.7),DG,x,-.36-4.3,0)}
+mesh(RB(14,.06,.1,.03),Em(0xffa060),DG,0,-.7,-3.55,false);
+const ledP=new T.PointLight(0xff9a50,1.1,16,2);ledP.position.set(0,-1.3,-3.8);DG.add(ledP);
+// 升降控制器
+const ctl=grp(DG,5.4,-.36,3.62);
+mesh(RB(1.7,.22,.5,.06),black,ctl);
+const hTex=cvTex(256,96,()=>{});hTex.minFilter=T.LinearFilter;
+const hScr=mesh(new T.PlaneGeometry(.6,.2),new T.MeshBasicMaterial({map:hTex,toneMapped:false}),ctl,-.35,0,.252,false);
+for(const x of[.2,.55])mesh(new T.CylinderGeometry(.09,.09,.04,20),Mt(0x333438,.4,.5),ctl,x,0,.26).rotation.x=Math.PI/2;
+let shownH=-1;
+function drawH(){const cm=Math.round(deskH*10);if(cm===shownH)return;shownH=cm;const g=hTex.userData.c.getContext('2d');g.fillStyle='#0a0a0a';g.fillRect(0,0,256,96);g.fillStyle='#ff7a3c';g.font='700 64px ui-monospace,Menlo,monospace';g.textAlign='center';g.fillText(cm.toFixed(0),128,72);hTex.needsUpdate=true;$('#hval').textContent=cm+' cm'}
+
+// 桌墊
+mesh(RB(10,.04,4,.03),Mt(0x232426,.95),DG,.8,.02,1.4);
+
+// 螢幕（電腦）
+const MG=grp(DG,0,0,-2.3);
+mesh(RB(3,.14,1.8,.07),Mt(0x2a2b2e,.35,.7),MG,0,.07,.25);
+mesh(RB(.6,4.2,.36,.12),Mt(0x2a2b2e,.35,.7),MG,0,2.2,-.2);
+mesh(RB(8.5,5.6,.3,.14),Mt(0x1c1d20,.4,.5),MG,0,5.85,0);
+mesh(new T.PlaneGeometry(8.36,5.46),Mt(0x050506,.12,0,{envMapIntensity:1}),MG,0,5.85,.152,false);
+const SW=8.06,SH=SW*982/1512,SY=5.92;
+const hole=mesh(new T.PlaneGeometry(SW,SH),new T.MeshBasicMaterial({color:0,opacity:0,blending:T.NoBlending,side:T.DoubleSide}),MG,0,SY,.154,false);
+const glare=mesh(new T.PlaneGeometry(SW,SH),new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:cvTex(512,320,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'rgba(255,255,255,.08)');gr.addColorStop(.35,'rgba(255,255,255,.025)');gr.addColorStop(.36,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)})}),MG,0,SY,.156,false);
+// 螢幕掛燈
+mesh(RB(4.4,.2,.34,.09),alu,MG,0,8.75,.12);
+mesh(RB(4.0,.02,.08,.01),Em(0xfff2dc),MG,0,8.64,.3,false);
+const barL=new T.SpotLight(0xfff0d8,1.5,16,.75,.75,1.5);barL.position.set(0,8.55,.5);MG.add(barL,barL.target);barL.target.position.set(0,0,3.6);
+const wrap=document.createElement('div');wrap.appendChild(osEl);
+const cssObj=new T.CSS3DObject(wrap);CS.add(cssObj);
+function syncCSS(){hole.updateWorldMatrix(true,false);hole.getWorldPosition(cssObj.position);hole.getWorldQuaternion(cssObj.quaternion);cssObj.scale.setScalar(SW/1512)}
+
+// 機械鍵盤
+const KBG=grp(DG,.1,0,1.55,0);
+// 滑鼠
+// 滑鼠
+{const MS=grp(DG,3.95,0,1.75,-.12);const shell=Mt(0x17181a,.42,.1,{envMapIntensity:.6}),base=Mt(0x2a2b2e,.6,.2);
+const s=new T.Shape();s.moveTo(0,-.52);s.bezierCurveTo(.36,-.52,.34,.1,.31,.3);s.bezierCurveTo(.28,.52,.12,.56,0,.56);s.bezierCurveTo(-.12,.56,-.28,.52,-.31,.3);s.bezierCurveTo(-.34,.1,-.36,-.52,0,-.52);
+const bg=new T.ExtrudeGeometry(s,{depth:.07,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:3,curveSegments:24});const b=mesh(bg,base,MS,0,.02,0);b.rotation.x=-Math.PI/2;
+const top=mesh(new T.SphereGeometry(.5,48,32,0,Math.PI*2,0,Math.PI/2),shell,MS,0,.09,.02);top.scale.set(.6,.36,1.06);
+mesh(RB(.012,.06,.5,.004,1),Mt(0x050506,.5),MS,0,.27,-.3,false).rotation.x=.25;
+const wh=mesh(new T.CylinderGeometry(.055,.055,.07,20),Mt(0x3a3b3e,.85),MS,0,.27,-.27,false);wh.rotation.z=Math.PI/2;
+for(const z of[-.06,.12])mesh(RB(.03,.06,.16,.015,2),Mt(0x2b2c2f,.4,.3),MS,-.3,.17,z,false);
+mesh(RB(.18,.01,.03,.005,1),Em(0xff7a45),MS,0,.235,.38,false).rotation.x=-.5;}
+
+// 拉花咖啡（模型載入）
+const LAT=grp(DG,-3.7,0,1.7,.5);
+
+// 書（模型載入）
+const BKS=grp(DG,-5.5,0,-1.95,-Math.PI/2+.06);
+// LED 檯燈（燈條式）
+{const L=grp(DG,7.45,0,-3.0);
+mesh(RB(1.4,.16,1.4,.08),alu,L,0,.08,0);
+mesh(new T.CylinderGeometry(.08,.08,6.6,20),alu,L,0,3.4,0);
+mesh(new T.SphereGeometry(.13,16,12),alu,L,0,6.72,0);
+mesh(RB(4.4,.18,.42,.09),alu,L,-2.0,6.8,.1);
+mesh(RB(4.0,.02,.24,.01),Em(0xfff0d6),L,-2.0,6.7,.1,false);
+const sp=new T.SpotLight(0xffe6c8,1.7,18,.85,.8,1.5);sp.position.set(-2.0,6.6,.1);L.add(sp,sp.target);sp.target.position.set(-2.4,0,2.4)}
+
+// 相框（你的照片）
+{const F=grp(DG,-2.6,0,-.85,.42);const fr=grp(F,0,0,0);fr.rotation.x=-.16;
+const frm=Mt(0x2a1d14,.45);mesh(RB(1.75,2.45,.12,.04),frm,fr,0,1.25,0);
+mesh(new T.PlaneGeometry(1.55,2.25),Mt(0xf4f1ea,.9),fr,0,1.25,.062,false);
+const ph=mesh(new T.PlaneGeometry(1.39,2.09),new T.MeshBasicMaterial({color:0xffffff}),fr,0,1.25,.064,false);
+const phLoad=u=>new T.TextureLoader().load(u,t=>{t.encoding=T.sRGBEncoding;t.anisotropy=8;ph.material.map=t;ph.material.needsUpdate=true;if(mode==='os')render()},undefined,()=>{if(u!=='photo.jpg')phLoad('photo.jpg')});phLoad('photo.jpg');
+const leg=mesh(RB(.3,1.6,.06,.02),frm,F,0,.75,-.42);leg.rotation.x=.42;}
+// Marshall 喇叭（模型載入）
+// MacBook（接到螢幕，畫面是終端機）
+const MB=grp(DG,4.9,0,-.9,-.5);
+const mbAlu=Mt(0xc4c7cb,.3,.85,{envMapIntensity:.9});
+mesh(RB(3.1,.09,2.15,.05,6),mbAlu,MB,0,.045,0);
+mesh(RB(2.8,.01,1.0,.01,2),Mt(0x121314,.6),MB,0,.092,-.38,false);
+mesh(RB(1.2,.01,.72,.04,3),Mt(0xb5b8bc,.28,.8),MB,0,.092,.62,false);
+const mbH=grp(MB,0,.09,-1.06);mbH.rotation.x=-.3;
+mesh(RB(3.1,2.06,.06,.05,6),mbAlu,mbH,0,1.03,-.03);
+mesh(new T.PlaneGeometry(3.02,1.98),Mt(0x050506,.12),mbH,0,1.03,.002,false);
+const termTex=cvTex(1024,640,()=>{});termTex.minFilter=T.LinearFilter;
+const mbScr=mesh(new T.PlaneGeometry(2.86,1.79),new T.MeshBasicMaterial({map:termTex,toneMapped:false}),mbH,0,1.05,.004,false);
+mesh(RB(.32,.05,.02,.02,2),Mt(0x050506,.2),mbH,0,1.98,.006,false);
+// 線材：MacBook → 螢幕
+{const pts=[V(3.35,.05,-1.4),V(2.6,.05,-2.2),V(1.6,.05,-2.6),V(.6,.3,-2.7),V(.3,1.8,-2.55)].map(p=>p);
+mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),40,.045,8),Mt(0x1b1c1e,.5),DG)}
+// 終端機打字動畫
+const TERM=[['alessandro@macbook ~ % ','whoami'],['','alessandro  //  marine engineer · barista · fingerstyle player · LLM ENGINEER'],['alessandro@macbook ~ % ','uptime'],['','35 days at sea, 35 days ashore. load average: coffee, guitar, code'],['alessandro@macbook ~ % ','brew install espresso'],['','==> Pouring espresso (20 g in, 42 g out)... done'],['alessandro@macbook ~ % ','echo "thanks for visiting"'],['','thanks for visiting']];
+let tStep=0,tChar=0,tLast=0,tHold=0;const tDone=[];
+function drawTerm(){const g=termTex.userData.c.getContext('2d');g.fillStyle='#0d1014';g.fillRect(0,0,1024,640);g.fillStyle='#1b1f25';g.fillRect(0,0,1024,40);[['#ff5f57',26],['#febc2e',52],['#28c840',78]].forEach(([c,x])=>{g.fillStyle=c;g.beginPath();g.arc(x,20,8,0,7);g.fill()});
+  g.fillStyle='#8a929c';g.font='22px ui-monospace,Menlo,monospace';g.textAlign='center';g.fillText('alessandro — zsh — 80×24',512,28);g.textAlign='left';g.font='24px ui-monospace,Menlo,monospace';
+  const rows=[...tDone];if(tStep<TERM.length){const[p,c]=TERM[tStep];rows.push([p,c.slice(0,tChar),true])}
+  rows.slice(-16).forEach(([p,c,cur],i)=>{const y=80+i*34;g.fillStyle='#5fd38d';g.fillText(p,24,y);const w=g.measureText(p).width;g.fillStyle=p?'#f2f2f2':'#c9d1d9';g.fillText(c,24+w,y);if(cur&&(performance.now()/500|0)%2){g.fillStyle='#f2f2f2';g.fillRect(24+w+g.measureText(c).width+2,y-20,13,26)}});termTex.needsUpdate=true}
+function updTerm(now){if(now-tLast<55)return;tLast=now;if(tStep>=TERM.length){if(++tHold>70){tStep=0;tChar=0;tHold=0;tDone.length=0}drawTerm();return}
+  const[p,c]=TERM[tStep];if(!p){tDone.push([p,c]);tStep++;tChar=0}else if(tChar<c.length){tChar++}else{if(++tHold>8){tDone.push([p,c]);tStep++;tChar=0;tHold=0}}drawTerm()}
+drawTerm();
+/* ---------- 音樂角：Marshall 音箱 + Les Paul + 小提琴 ---------- */
+const AMPG=grp(S,12.2,0,-2.45,Math.PI/2);
+
+/* ---------- 咖啡角：櫃子 + 咖啡機 ---------- */
+const CC=grp(S,21.4,0,-4.4,-.22);
+mesh(RB(9.6,8.9,5.0,.08),Mt(0x1e1f21,.55,.2),CC,0,4.45,0);
+for(const x of[-2.4,2.4])mesh(RB(4.6,8.3,.04,.02),Mt(0x26272a,.45,.25),CC,x,4.45,2.51,false);
+for(const x of[-.35,.35])mesh(RB(.08,1.6,.12,.04),alu,CC,x,6.2,2.6);
+mesh(RB(10,.32,5.4,.08),Mt(0xffffff,.55,0,{map:oak}),CC,0,9.06,.05);
+const CM=grp(CC,0,9.22,.25);
+/* ---------- 牆上展示架 ---------- */
+const SHF=grp(S,21.2,0,-6.35,0);
+for(const y of[13.2,16.8]){mesh(RB(8.4,.26,1.5,.05),Mt(0xffffff,.55,0,{map:oak}),SHF,0,y,0);for(const x of[-3.4,3.4])mesh(RB(.18,.7,1.2,.04),black,SHF,x,y-.48,-.12)}
+const SHL=y=>y+.13;
+const SPK=grp(SHF,-2.55,SHL(13.2),.05,.08);
+// 架上的書與小植物
+const FLD=grp(SHF,-1.6,SHL(16.8),.05,0),MAG=grp(SHF,3.25,SHL(13.2),.05,Math.PI-.12);
+{
+const pot=grp(SHF,3.0,SHL(16.8),0);mesh(lathe([[0,0],[.42,0],[.5,.8],[.53,.85],[.48,.85],[0,.8]]),Mt(0xe9e5dc,.7),pot);
+for(let i=0;i<8;i++){const l=mesh(new T.ConeGeometry(.1,1.0+Math.random()*.6,8),Mt(new T.Color().setHSL(.3,.35,.25+Math.random()*.08),.6),pot);l.scale.z=.35;const a=i/8*6.28;l.position.set(Math.cos(a)*.15,1.3,Math.sin(a)*.15);l.rotation.set(Math.sin(a)*.3,a,-Math.cos(a)*.3)}}
+// 手機支架
+const STAND=grp(SHF,.15,SHL(13.2),.1,.05);
+{const st=Mt(0x2b2c2f,.35,.7);mesh(RB(1.1,.08,1.0,.03),st,STAND,0,.04,0);const arm=mesh(RB(1.0,1.3,.07,.03),st,STAND,0,.62,-.2);arm.rotation.x=-.32;mesh(RB(1.0,.16,.18,.03),st,STAND,0,.14,.3)}
+/* ---------- 椅子（模型載入） ---------- */
+const C=grp(S,1.4,0,5.6,Math.PI-.55);
+const PLN=grp(S,-11.2,0,-4.3,.4);
+/* ---------- 吉他（全單板，方肩） ---------- */
+const GT=grp(S,17.2,0,2.4,-.5);
+// 琴架
+{const sm=Mt(0x1b1c1e,.35,.7),foam=Mt(0x111,.9);
+rod(V(-1.15,1.15,1.05),V(1.15,1.15,1.05),.09,foam,GT);
+for(const s of[-1,1]){rod(V(s*1.15,1.15,1.05),V(s*1.7,.05,1.9),.07,sm,GT);rod(V(s*1.7,.05,1.9),V(0,.05,-2.7),.06,sm,GT)}
+rod(V(0,.05,-2.7),V(0,8.15,-1.15),.07,sm,GT);
+rod(V(-.45,8.15,-1.05),V(.45,8.15,-1.05),.08,foam,GT)}
+const GTl=grp(GT,0,1.2,0);GTl.rotation.x=-.2;
+// ---------- 匯入的 3D 模型 ----------
+const prog={},SIZES={guitar:2.5,flipper:1.7,robot:.9,phone:1.4,carpet:4.2,coffeemachine:4.3,speaker:.8,pscreen:.3,latte:.1,kb:3.0,amp:6.6,violin:1.6,chair:.55,plant:.4,folders:.7,magazines:.7,books:.2};
+window.__prog=()=>{let a=0,t=0;for(const k in SIZES){t+=SIZES[k];a+=SIZES[k]*(prog[k]||0)}return a/t};
+const LD=T.GLTFLoader?new T.GLTFLoader():null;if(LD&&window.MeshoptDecoder)LD.setMeshoptDecoder(MeshoptDecoder);let mixer=null;
+const URLS={};
+const LQ=[];let LA=0;function qload(u,a,b,c){LQ.push([u,a,b,c]);pumpQ()}
+function pumpQ(){while(LA<3&&LQ.length){const[u,a,b,c]=LQ.shift();LA++;LD.load(u,g=>{LA--;pumpQ();a(g)},b,e=>{LA--;pumpQ();c(e)})}}
+function loadM(name,cb,alt,tries=0){if(!LD){prog[name]=1;return}qload(alt?'models/'+name+'.glb':(URLS[name]||'models/'+name+'.glb'),g=>{prog[name]=1;g.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=!o.isSkinnedMesh;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m&&'envMapIntensity'in m)m.envMapIntensity=.7})}});try{cb(g)}catch(e){console.error(e)}if(mode==='os')render()},e=>{if(e&&e.total)prog[name]=Math.min(.99,e.loaded/e.total)},()=>{if(!alt&&tries<3)setTimeout(()=>loadM(name,cb,false,tries+1),1200*(tries+1));else if(!alt)loadM(name,cb,true);else prog[name]=1})}
+const AX=[V(1,0,0),V(0,1,0),V(0,0,1)];
+function fit(obj,o){const w=new T.Group(),inner=new T.Group();inner.add(obj);w.add(inner);
+  const box=()=>{w.updateMatrixWorld(true);return new T.Box3().setFromObject(inner)};
+  if(o.long!=null){const sz=box().getSize(V(0,0,0)).toArray(),id=[0,1,2].sort((a,c)=>sz[c]-sz[a]),iL=id[0],iM=id[1],iS=id[2],tM=3-o.long-o.thin;
+    const m=[[0,0,0],[0,0,0],[0,0,0]];m[o.long][iL]=1;m[o.thin][iS]=1;m[tM][iM]=1;
+    const det=m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);if(det<0)m[tM][iM]=-1;
+    inner.quaternion.setFromRotationMatrix(new T.Matrix4().set(m[0][0],m[0][1],m[0][2],0,m[1][0],m[1][1],m[1][2],0,m[2][0],m[2][1],m[2][2],0,0,0,0,1));
+    if(o.mat){const all=box().getCenter(V(0,0,0)),mb=new T.Box3();w.updateMatrixWorld(true);obj.traverse(x=>{if(x.isMesh){const ms=Array.isArray(x.material)?x.material:[x.material];if(ms.some(mm=>mm&&mm.name&&mm.name.toLowerCase().includes(o.mat)))mb.expandByObject(x)}});
+      if(!mb.isEmpty()){const c=mb.getCenter(V(0,0,0)),d=(c.toArray()[o.thin]-all.toArray()[o.thin])*o.sign;if(d<0)inner.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(AX[o.long],Math.PI))}}}
+  if(o.low){const all=box().getCenter(V(0,0,0)),mb=new T.Box3();obj.traverse(x=>{if(x.isMesh){const ms=Array.isArray(x.material)?x.material:[x.material];if(ms.some(mm=>mm&&mm.name&&mm.name.toLowerCase().includes(o.low)))mb.expandByObject(x)}});if(!mb.isEmpty()&&mb.getCenter(V(0,0,0)).y>all.y)inner.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(AX[o.thin],Math.PI))}
+  let b=box(),sz=b.getSize(V(0,0,0));const k=o.size/(o.by==='h'?sz.y:Math.max(sz.x,sz.y,sz.z));inner.scale.multiplyScalar(k);
+  b=box();const c=b.getCenter(V(0,0,0));inner.position.x-=c.x;inner.position.z-=c.z;inner.position.y-=b.min.y;return w}
+loadM('guitar',g=>{GTl.clear();GTl.add(fit(g.scene,{long:1,thin:2,mat:'string',sign:1,low:'body',size:10.2}))});
+loadM('flipper',g=>{const w=fit(g.scene,{long:1,thin:2,mat:'screen',sign:1,size:1.3});w.position.set(1.65,SHL(13.2),.15);w.rotation.y=-.3;SHF.add(w)});
+loadM('phone',g=>{const w=fit(g.scene,{long:1,thin:2,mat:'screen',sign:-1,size:1.63});w.position.set(0,.2,.02);const h=grp(STAND,0,0,0);h.rotation.x=-.3;h.add(w)});
+loadM('carpet',g=>{RUG.add(fit(g.scene,{long:0,thin:1,size:18}))});
+loadM('chair',g=>{C.add(fit(g.scene,{size:10.2,by:'h'}))});
+loadM('plant',g=>{PLN.add(fit(g.scene,{size:7.5,by:'h'}))});
+loadM('folders',g=>{FLD.add(fit(g.scene,{size:2.9,by:'h'}))});
+loadM('magazines',g=>{MAG.add(fit(g.scene,{size:2.4}))});
+loadM('books',g=>{BKS.add(fit(g.scene,{size:2.8,by:'h'}))});
+loadM('kb',g=>{KBG.add(fit(g.scene,{size:3.8}))});
+loadM('amp',g=>{AMPG.add(fit(g.scene,{size:10.25,by:'h'}));AMPG.updateMatrixWorld(true);const top=new T.Box3().setFromObject(AMPG).max.y;
+  loadM('violin',v=>{const w=fit(v.scene,{size:5.6});w.position.set(12.2,top,-4.9);w.rotation.y=Math.PI/2+.2;S.add(w)})});
+loadM('latte',g=>{LAT.add(fit(g.scene,{size:1.05}))});
+loadM('speaker',g=>{SPK.add(fit(g.scene,{size:2.9}))});
+let cmModel=null;
+loadM('coffeemachine',g=>{const m=g.scene,k=7.6/106.6;m.scale.setScalar(k);m.position.set(.45*k,-.15*k,1.35*k);CM.add(m);cmModel=m;buildBrew(m)});
+const RG=grp(S,-25.2,0,-5.3,.45);let idleAct=null,waveAct=null;
+loadM('robot',g=>{RG.add(fit(g.scene,{size:18,by:'h'}));if(g.animations&&g.animations.length){mixer=new T.AnimationMixer(g.scene);const cl=g.animations[0],fps=(cl.tracks[0].times.length-1)/cl.duration;
+  idleAct=mixer.clipAction(T.AnimationUtils.subclip(cl,'idle',0,Math.round(4.5*fps),fps));idleAct.setLoop(T.LoopPingPong);idleAct.play();
+  waveAct=mixer.clipAction(T.AnimationUtils.subclip(cl,'wave',Math.round(4.5*fps),Math.round(9.6*fps),fps));waveAct.setLoop(T.LoopOnce);waveAct.clampWhenFinished=true;
+  mixer.addEventListener('finished',e=>{if(e.action===waveAct){idleAct.reset().play();waveAct.crossFadeTo(idleAct,.5,false)}})}});
+
+/* ---------- 投影布幕（掛牆）與投影機 ---------- */
+const slide=cvTex(2048,960,()=>{});
+function drawSlide(){const g=slide.userData.c.getContext('2d'),w=2048,h=960;const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#0f2a33');gr.addColorStop(1,'#08151a');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=6;g.lineCap='round';[[1520,600,1],[1690,620,.8],[1830,640,.62]].forEach(([x,y,s])=>{g.beginPath();g.moveTo(x,y+170*s);g.lineTo(x,y-130*s);g.stroke();for(const a of[0,2.09,4.19]){g.beginPath();g.moveTo(x,y-130*s);g.lineTo(x+Math.sin(a+.3)*100*s,y-130*s-Math.cos(a+.3)*100*s);g.stroke()}});
+  g.fillStyle='#ff7a45';g.font='600 40px Inter,"Noto Sans TC",sans-serif';g.fillText('ABOUT ME',140,220);
+  g.fillStyle='#f4f1ea';g.font='700 120px Inter,"Noto Sans TC",sans-serif';g.fillText('楊森洛',140,370);g.font='600 84px Inter,sans-serif';g.fillText('Alessandro Yang',140,480);
+  g.fillStyle='rgba(244,241,234,.7)';g.font='400 44px Inter,"Noto Sans TC",sans-serif';g.font='400 38px Inter,"Noto Sans TC",sans-serif';g.fillText('Marine Engineer · Barista · Fingerstyle Player · LLM ENGINEER',140,575);
+  g.fillStyle='#f4f1ea';g.font='700 70px Inter,sans-serif';g.fillText('35 ON / 35 OFF',140,760);g.fillStyle='rgba(244,241,234,.6)';g.font='400 38px "Noto Sans TC",sans-serif';g.fillText('一半在海上，一半在陸上',140,825);slide.needsUpdate=true}
+drawSlide();document.fonts&&document.fonts.ready.then(drawSlide);
+const PSG=grp(S,-16.4,0,-6.55,-Math.PI/2);
+const PSK=1.55;
+const scr=mesh(new T.PlaneGeometry(7.68,3.59),new T.MeshBasicMaterial({map:slide,color:0xdedede,toneMapped:false}),PSG,0,0,0,false);
+scr.rotation.y=Math.PI/2;scr.scale.setScalar(PSK);scr.position.set(.05,15.4+(-1.215)*PSK,0);
+loadM('pscreen',g=>{const m=g.scene;m.scale.setScalar(PSK);m.position.set(0,15.4,0);PSG.add(m)});
+// 邊桌與投影機
+const PJ=grp(S,-13.4,0,4.2);
+mesh(new T.CylinderGeometry(1.0,1.1,.12,40),Mt(0x1d1e20,.4,.6),PJ,0,.06,0);
+mesh(new T.CylinderGeometry(.12,.12,5.0,16),Mt(0x1d1e20,.4,.6),PJ,0,2.6,0);
+mesh(new T.CylinderGeometry(1.35,1.35,.16,48),Mt(0xffffff,.55,0,{map:oak}),PJ,0,5.15,0);
+const PB=grp(PJ,0,5.23,0);
+S.updateMatrixWorld(true);
+{const c=new T.Vector3();scr.getWorldPosition(c);const p=new T.Vector3();PB.getWorldPosition(p);PB.rotation.y=Math.atan2(c.x-p.x,c.z-p.z)}
+const PBB=grp(PB,0,0,0);
+mesh(RB(2.4,.85,1.95,.28),Mt(0xeeeeea,.4),PBB,0,.47,0);mesh(RB(2.42,.1,1.97,.05),Mt(0x2a2b2e,.5),PBB,0,.07,0);
+{const lr=mesh(new T.CylinderGeometry(.36,.38,.16,40),Mt(0x1a1b1d,.25,.5),PBB,.58,.47,.98);lr.rotation.x=Math.PI/2}
+for(let i=0;i<6;i++)mesh(RB(.04,.5,.02,.01,1),Mt(0x9a9a96,.5),PBB,-1.21,.47,-.6+i*.22,false);
+const lens=mesh(new T.CircleGeometry(.2,32),Em(0xdfeaff),PB,.58,.47,1.06,false);
+S.updateMatrixWorld(true);
+{const a=new T.Vector3();lens.getWorldPosition(a);const pts=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>scr.localToWorld(V(x*3.84,y*1.795,0)));
+const pos=[];for(let i=0;i<4;i++){const b=pts[i],c=pts[(i+1)%4];pos.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z)}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+S.add(new T.Mesh(g,new T.MeshBasicMaterial({color:0xbfd6ff,transparent:true,opacity:.04,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,toneMapped:false})))}
+const pjGlow=new T.PointLight(0xcfe0ff,.6,12,2);{const c=new T.Vector3();scr.getWorldPosition(c);pjGlow.position.set(c.x,c.y-1,c.z+3)}S.add(pjGlow);
+
+/* ---------- 煮咖啡：咖啡流、蒸氣、聲音 ---------- */
+const steamTex=cvTex(64,64,(g,W)=>{const r=g.createRadialGradient(W/2,W/2,0,W/2,W/2,W/2);r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,W,W)});
+function steamEmitter(parent,n,spread,rise,size,op){const ps=[];for(let i=0;i<n;i++){const sp=new T.Sprite(new T.SpriteMaterial({map:steamTex,transparent:true,depthWrite:false,opacity:0}));sp.userData.t=Math.random();parent.add(sp);ps.push(sp)}
+  return{ps,on:0,update(dt){ps.forEach(p=>{p.userData.t+=dt/2.6;if(p.userData.t>1){p.userData.t-=1;p.userData.x=(Math.random()-.5)*spread;p.userData.z=(Math.random()-.5)*spread}const t=p.userData.t;p.position.set((p.userData.x||0)+Math.sin(t*6+p.id)*spread*.4,t*rise,p.userData.z||0);p.scale.setScalar(size*(.4+t*1.4));p.material.opacity=this.on*op*Math.sin(t*Math.PI)})}}}
+const latSteam=steamEmitter(LAT,5,.25,1.6,.55,.22);latSteam.on=1;
+let brew=null,brewing=false;
+function buildBrew(m){// 以咖啡機自身的公分座標
+  const B=new T.Group();B.position.set(-6.0,12.25,12.3);m.add(B);
+  const cup=new T.Group();cup.visible=false;B.add(cup);
+  const porc=Mt(0xf8f6f1,.25,0,{envMapIntensity:.7});
+  const cm=new T.Mesh(lathe([[0,0],[1.1,0],[1.3,.2],[1.75,2.2],[1.85,3.4],[1.7,3.4],[1.6,2.3],[1.2,.5],[0,.5]]),porc);cup.add(cm);
+  const hd=new T.Mesh(new T.TorusGeometry(.75,.18,10,20,Math.PI*1.3),porc);hd.position.set(1.85,1.8,0);hd.rotation.z=-Math.PI*.65;cup.add(hd);
+  const liq=new T.Mesh(new T.CircleGeometry(1.62,32),Mt(0x5a3218,.3));liq.rotation.x=-Math.PI/2;liq.position.y=.6;cup.add(liq);
+  const stream=new T.Mesh(new T.CylinderGeometry(.16,.12,1,10),Mt(0x3a1f0e,.2,0,{transparent:true,opacity:.92}));stream.visible=false;B.add(stream);
+  const sg=new T.Group();sg.position.y=3.6;B.add(sg);const st=steamEmitter(sg,10,1.6,10,4.2,.5);
+  const wand=new T.Group();wand.position.set(-40.8,18,16);m.add(wand);const ws=steamEmitter(wand,10,1.2,-8,4,.35);
+  brew={cup,liq,stream,st,ws,t:0}}
+let AC2=null;
+function brewSound(){try{AC2=AC2||new (window.AudioContext||window.webkitAudioContext)();const a=AC2,t=a.currentTime,dur=6.2,out=a.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.35,t+.3);out.gain.setValueAtTime(.35,t+dur-.6);out.gain.linearRampToValueAtTime(0,t+dur);out.connect(a.destination);
+  const o=a.createOscillator();o.type='sawtooth';o.frequency.value=52;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;const trem=a.createGain();trem.gain.value=.5;const lfo=a.createOscillator();lfo.frequency.value=24;const lg=a.createGain();lg.gain.value=.25;lfo.connect(lg).connect(trem.gain);o.connect(lp).connect(trem).connect(out);o.start(t);lfo.start(t);o.stop(t+dur);lfo.stop(t+dur);
+  const nb=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++){const ph=(i/a.sampleRate);d[i]=(Math.random()*2-1)*(ph>1.5&&ph<5.4?(.35+.65*Math.max(0,Math.sin(ph*37)*Math.sin(ph*11))):.05)}
+  const ns=a.createBufferSource();ns.buffer=nb;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.8;const ng=a.createGain();ng.gain.value=.55;ns.connect(bp).connect(ng).connect(out);ns.start(t)}catch(e){}}
+function doBrew(){if(!brew||brewing||mode!=='desk')return;brewing=true;brew.t=0;brew.cup.visible=true;brewSound();mode='moving';hint.classList.add('hidden');const tp=new T.Vector3();brew.cup.getWorldPosition(tp);tp.y+=.3;const fr=V(Math.sin(.42),0,Math.cos(.42));fly(tp.clone().addScaledVector(fr,4.2).add(V(0,.35,0)),tp,1500,()=>{mode='brew'});bubble(brew.cup,'萃取中…',0,7,0,5200);const sec=27+Math.floor(Math.random()*7),ml=38+Math.floor(Math.random()*5);setTimeout(()=>bubble(brew.cup,sec+'s '+ml+'ml　請慢用！',0,7,0,3600),5400)}
+function endBrewView(){if(mode!=='brew')return;mode='moving';resetView();fly(home.p,home.l,1600,()=>{mode='desk';hint.classList.remove('hidden')})}
+function updBrew(dt){if(!brew)return;brew.ws.update(dt);brew.st.update(dt);if(!brewing){brew.st.on=Math.max(0,brew.st.on-dt*.15);brew.ws.on=Math.max(0,brew.ws.on-dt*.5);return}
+  brew.t+=dt;const t=brew.t,s=brew.stream;
+  const flow=t>1.2&&t<5.2;s.visible=flow;if(flow){const top=4.9,bot=.6+Math.min(2.2,(t-1.2)*.55);s.scale.y=top-bot;s.position.y=(top+bot)/2;s.scale.x=s.scale.z=.8+Math.sin(t*40)*.15}
+  brew.liq.position.y=.6+Math.min(2.2,Math.max(0,t-1.4)*.55);brew.liq.scale.setScalar(.75+.3*Math.min(1,(brew.liq.position.y-.6)/2.2));
+  brew.ws.on=t<.9?1:Math.max(0,brew.ws.on-dt);brew.st.on=Math.min(1,Math.max(0,(t-2)*.5));
+  if(t>10.5)endBrewView();
+  if(t>14){brewing=false;brew.cup.visible=false}}
+
+/* ---------- 彩蛋：音響、吉他、機器人 ---------- */
+let musicOn=false;
+function playRiff(){if(musicOn)return;musicOn=true;const N=[[0,0],[2,2],[3,2],[1,0],[4,0],[3,2],[5,3],[3,2],[0,3],[2,2],[3,0],[1,1],[4,1],[3,0],[5,0],[3,0],[0,0],[2,2],[3,2],[4,0],[5,3]],base=[82.41,110,146.83,196,246.94,329.63];
+  N.forEach(([s,f],i)=>setTimeout(()=>{pluck(base[s]*2**(f/12));if(i===N.length-1)setTimeout(()=>musicOn=false,1200)},i*230));bubble(SPK,'Now playing：練習曲',0,3.2,0,4800)}
+function strum(){const base=[82.41,110,146.83,196,246.94,329.63],G=[-1,6,8,7,8,6];G.forEach((f,i)=>{if(f>=0)setTimeout(()=>pluck(base[i]*2**(f/12)),i*30)});bubble(GT,'♪ EbM7 chord',0,12.5,0,1800)}
+function wave(){if(!waveAct)return;bubble(RG,'嗨！我不付房租',0,19.5,0,2400);setTimeout(()=>bubble(RG,'還好主人沒把我賣了',0,19.5,0,2600),2500);if(waveAct.isRunning())return;waveAct.reset().play();idleAct.crossFadeTo(waveAct,.4,false)}
+// 對話泡泡
+const bubbles=[];
+function bubble(obj,text,x,y,z,ms){const el=document.createElement('div');el.className='bub';el.textContent=text;document.body.appendChild(el);const b={el,obj,p:V(x,y,z),end:performance.now()+ms};bubbles.push(b)}
+// 引導亮點
+const HS=[{o:()=>hole,p:V(0,0,0),t:'點我開電腦',f:()=>enter()},{o:()=>CC,p:V(0,12.2,1.5),t:'來杯濃縮咖啡？好喝的手沖咖啡請找本人',f:()=>doBrew()}];
+const hsWrap=$('#hs');hsWrap.innerHTML=HS.map((h,i)=>`<button class="hsp" data-i="${i}"><i></i><span>${h.t}</span></button>`).join('');
+hsWrap.querySelectorAll('.hsp').forEach(b=>b.onclick=()=>{if(mode==='desk')HS[+b.dataset.i].f()});
+let hsOn=true;$('#hsT').onclick=()=>{hsOn=!hsOn;$('#hsT').classList.toggle('a',hsOn)};
+const pv=new T.Vector3();
+function updOverlay(now){const show=mode==='desk'&&hsOn&&!tw;hsWrap.style.opacity=show?1:0;hsWrap.style.visibility=show?'visible':'hidden';
+  if(show)HS.forEach((h,i)=>{pv.copy(h.p);h.o().localToWorld(pv);pv.project(cam);const b=hsWrap.children[i];b.style.transform=`translate(${(pv.x*.5+.5)*innerWidth}px,${(-pv.y*.5+.5)*innerHeight}px)`;b.style.display=pv.z<1?'':'none'});
+  for(let i=bubbles.length-1;i>=0;i--){const b=bubbles[i];if(now>b.end||mode==='os'){b.el.remove();bubbles.splice(i,1);continue}pv.copy(b.p);b.obj.localToWorld(pv);pv.project(cam);b.el.style.transform=`translate(${(pv.x*.5+.5)*innerWidth}px,${(-pv.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`}}
+const clickables=[[MB,()=>enterMac()],[AMPG,playRiff],[GT,strum],[RG,wave],[SPK,playRiff],[CC,doBrew],[STAND,()=>openPlayer()]];
+/* ---------- 音樂播放器（點架上的手機） ---------- */
+const PL=[{t:'練習曲',a:'Alessandro Yang',c:['#ff7a45','#7c1c10'],demo:true,dur:5.2}];
+const mp=$('#mp'),aud=new Audio();aud.preload='none';let pi=0,playing=false,demoT0=0,demoTimer=0;
+const fmt=x=>{x=Math.max(0,x|0);return (x/60|0)+':'+String(x%60).padStart(2,'0')};
+function mpRender(){const t=PL[pi];$('#mpT').textContent=t.t;$('#mpA').textContent=t.a;$('#mpArt').style.background=`linear-gradient(135deg,${t.c[0]},${t.c[1]})`;mp.style.setProperty('--c1',t.c[0]);mp.style.setProperty('--c2',t.c[1]);
+  $('#mpL').innerHTML=PL.map((x,i)=>`<li class="${i===pi?'a':''}" data-i="${i}"><i style="background:linear-gradient(135deg,${x.c[0]},${x.c[1]})"></i><span><b>${esc(x.t)}</b><small>${esc(x.a)}</small></span></li>`).join('');
+  $('#mpL').querySelectorAll('li').forEach(li=>li.onclick=()=>{mpLoad(+li.dataset.i);mpPlay()});$('#mpPl').innerHTML=playing?'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>';$('#mpArt').classList.toggle('on',playing)}
+function mpLoad(i){mpStop();pi=(i+PL.length)%PL.length;const t=PL[pi];if(!t.demo){aud.src=t.src}$('#mpS').value=0;$('#mpC').textContent='0:00';$('#mpD').textContent=fmt(t.dur||0);mpRender()}
+function mpStop(){aud.pause();clearInterval(demoTimer);playing=false}
+function mpPlay(){const t=PL[pi];if(t.demo){playing=true;demoT0=performance.now();playRiffQuiet();clearInterval(demoTimer);demoTimer=setInterval(()=>{const e=(performance.now()-demoT0)/1000;$('#mpS').value=Math.min(1000,e/t.dur*1000);$('#mpC').textContent=fmt(e);if(e>=t.dur){mpStop();$('#mpS').value=0;mpRender()}},200)}else{aud.play().then(()=>{playing=true;mpRender()}).catch(()=>{})}mpRender()}
+function playRiffQuiet(){musicOn=false;const N=[[0,0],[2,2],[3,2],[1,0],[4,0],[3,2],[5,3],[3,2],[0,3],[2,2],[3,0],[1,1],[4,1],[3,0],[5,0],[3,0],[0,0],[2,2],[3,2],[4,0],[5,3]],base=[82.41,110,146.83,196,246.94,329.63];N.forEach(([s,f],i)=>setTimeout(()=>{if(playing&&PL[pi].demo)pluck(base[s]*2**(f/12))},i*230))}
+aud.addEventListener('timeupdate',()=>{if(!aud.duration)return;$('#mpS').value=aud.currentTime/aud.duration*1000;$('#mpC').textContent=fmt(aud.currentTime);$('#mpD').textContent=fmt(aud.duration)});
+aud.addEventListener('ended',()=>{playing=false;mpLoad(pi+1);mpPlay()});
+$('#mpPl').onclick=()=>{playing?(mpStop(),mpRender()):mpPlay()};$('#mpN').onclick=()=>{mpLoad(pi+1);mpPlay()};$('#mpP').onclick=()=>{mpLoad(pi-1);mpPlay()};
+$('#mpS').oninput=e=>{const t=PL[pi];if(!t.demo&&aud.duration)aud.currentTime=e.target.value/1000*aud.duration};
+$('#mpV').oninput=e=>{aud.volume=e.target.value/100};
+function openPlayer(){if(mode!=='desk')return;mp.classList.remove('hidden');mp.setAttribute('aria-hidden','false');if(!$('#mpT').textContent)mpLoad(0);$('#mpPl').focus({preventScroll:true})}
+function closePlayer(){mp.classList.add('hidden');mp.setAttribute('aria-hidden','true')}
+$('#mpX').onclick=closePlayer;mp.addEventListener('click',e=>{if(e.target===mp)closePlayer()});addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer()});
+
+/* ---------- 鏡位 ---------- */
+const home={p:new T.Vector3(),l:new T.Vector3()};
+let kNarrow=1;
+function setHome(){const a=innerWidth/innerHeight;cam.fov=a<.8?56:a<1.2?46:35;cam.updateProjectionMatrix();kNarrow=a<.8?1.12:a<1.2?1.05:1;if(a<1.2){home.p.set(2.5,19,38);home.l.set(1,8.6,-1)}else{home.p.set(3.2,19.5,36);home.l.set(1.4,8.6,-1)}}
+setHome();
+const SHOTS=[
+ ()=>({p:V(4,22,46*kNarrow),l:V(0,7.5,-1)}),
+ ()=>({p:V(-8.5,13,19*kNarrow),l:V(-18.8,10.5,-5.5)}),
+ ()=>({p:V(-2,deskH+7.5,12*kNarrow),l:V(1.2,deskH+1.2,-1)}),
+ ()=>({p:V(14.5,14,11*kNarrow),l:V(21.2,11.5,-5)}),
+ ()=>({p:V(7.5,10,17*kNarrow),l:V(14.2,6.2,-.8)}),
+ ()=>({p:home.p.clone(),l:home.l.clone()})
+];
+const look=new T.Vector3();
+cam.position.set(-2+Math.sin(.5)*40,17,Math.cos(.5)*40);look.set(-2,6.5,0);cam.lookAt(look);
+let tw=null;const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fly(p,l,ms,done){tw={p0:cam.position.clone(),p1:p.clone(),l0:look.clone(),l1:l.clone(),t0:performance.now(),ms:reduce?1:ms,done}}
+let mode='orbit',step=0,typer=null,orbA=.5;
+$('#dots').innerHTML=LINES.map(()=>'<i></i>').join('');
+function type(t){clearInterval(typer);const el=$('#line');el.textContent='';let i=0;if(reduce){el.textContent=t;return}typer=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(typer)},34)}
+function go(i){step=i;$$('#dots i').forEach((d,k)=>d.classList.toggle('a',k===i));type(LINES[i]);const s=SHOTS[i]();fly(s.p,s.l,i?2200:2800);$('#nextB').textContent=i===LINES.length-1?'開始 →':'下一步 →'}
+function endIntro(){mode='desk';resetView();hsOn=true;$('#hsT').classList.add('a');clearInterval(typer);story.classList.add('hidden');hint.classList.remove('hidden');hctl.classList.remove('hidden');fly(home.p,home.l,1800)}
+$('#nextB').onclick=()=>step<LINES.length-1?go(step+1):endIntro();
+$('#skipB').onclick=endIntro;
+// 桌高控制
+const HMIN=6.2,HMAX=12.5;
+const hold=(btn,d)=>{btn.addEventListener('pointerdown',e=>{e.preventDefault();dir=d});['pointerup','pointerleave','pointercancel'].forEach(t=>btn.addEventListener(t,()=>{if(dir===d)dir=0}))};
+hold($('#hup'),1);hold($('#hdn'),-1);
+$$('#hctl [data-h]').forEach(b=>b.onclick=()=>{deskT=+b.dataset.h});
+// 進出螢幕
+const sc=new T.Vector3(),sn=new T.Vector3(),zp=new T.Vector3();
+function zoomPos(){hole.getWorldPosition(sc);sn.set(0,0,1).applyQuaternion(hole.getWorldQuaternion(new T.Quaternion()));const t=Math.tan(cam.fov*Math.PI/360),a=innerWidth/innerHeight,d=Math.max(SH/2/t,SW/2/(t*a));zp.copy(sc).addScaledVector(sn,d)}
+const mobile=()=>innerWidth<760;
+function enter(){if(mode!=='desk')return;mode='moving';dir=0;deskT=deskH;hint.classList.add('hidden');brand.classList.add('hidden');hctl.classList.add('hidden');zoomPos();fly(zp,sc,1700,()=>{mode='os';vig.style.opacity=0;canvas.classList.add('pass');wrap.classList.add('on');glare.visible=false;if(mobile()){osEl.classList.add('mobile');mhost.appendChild(osEl);mhost.style.display='block'}render()})}
+/* ---------- MacBook 終端機 ---------- */
+const mt=$('#mt'),mtOut=$('#mtOut'),mtIn=$('#mtIn');
+const MC_CMD={help:'指令：whoami  ship  ls  coffee  guitar  goals  neofetch  date  open monitor  clear  exit',
+ whoami:'楊森洛 Alessandro Yang｜輪機工程師｜Barista｜Fingerstyle Player｜LLM ENGINEER',
+ ship:'Green Jade 環海翡翠輪｜全迴旋大型浮吊船｜台灣離岸風電',
+ ls:'履歷.pdf  作品集/  練習錄音/  咖啡比例.txt',get coffee(){return '研磨中... 萃取中... '+(27+Math.floor(Math.random()*7))+'s '+(38+Math.floor(Math.random()*5))+'ml，請慢用。'},
+ guitar:'拇指穩住低音，旋律交給其他手指。',goals:'1. Chief Engineer\n2. 自己的咖啡店\n3. Fingerstyle 上台',
+ 'sudo make coffee':'好的，雙份濃縮馬上來。',
+ neofetch:'        .--.        alessandro@macbook\n       |o_o |       ------------------\n       |:_/ |       OS: Alessandro OS 35.35\n      //   \\ \\      Host: 環海翡翠輪\n     (|     | )     Shell: zsh + espresso\n    /\'\\_   _/`\\     Uptime: 35 days at sea\n    \\___)=(___/     Hobbies: coffee, fingerstyle, AI'};
+function mtSay(t,c){const d=document.createElement('div');d.className='l'+(c?' '+c:'');d.textContent=t;mtOut.appendChild(d);mtOut.parentNode.scrollTop=1e9}
+let mtInit=false;
+function enterMac(){if(mode!=='desk')return;mode='moving';hint.classList.add('hidden');hctl.classList.add('hidden');brand.classList.add('hidden');
+  const c=new T.Vector3(),q=new T.Quaternion();mbScr.getWorldPosition(c);mbScr.getWorldQuaternion(q);const n=V(0,0,1).applyQuaternion(q);const t=Math.tan(cam.fov*Math.PI/360),a=innerWidth/innerHeight,d=Math.max(1.79/2/t,2.86/2/(t*a))*1.02;
+  fly(c.clone().addScaledVector(n,d),c,1500,()=>{mode='mac';mt.classList.remove('hidden');if(!mtInit){mtInit=true;mtSay('Last login: 剛剛 on ttys000');mtSay('輸入 help 看看能做什麼，輸入 exit 回到房間。')}setTimeout(()=>mtIn.focus({preventScroll:true}),300)})}
+function leaveMac(){if(mode!=='mac')return;mt.classList.add('hidden');mtIn.blur();mode='moving';resetView();brand.classList.remove('hidden');fly(home.p,home.l,1500,()=>{mode='desk';hint.classList.remove('hidden');hctl.classList.remove('hidden')})}
+mtIn.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=mtIn.value.trim();mtIn.value='';mtSay('alessandro@macbook ~ % '+v,'p');if(!v)return;const k=v.toLowerCase();
+  if(k==='clear'){mtOut.innerHTML='';return}if(k==='exit'){leaveMac();return}if(k==='date'){mtSay(new Date().toLocaleString('zh-TW'));return}
+  if(k==='open monitor'){mtSay('正在切換到大螢幕...');setTimeout(()=>{mt.classList.add('hidden');mode='desk';enter()},500);return}
+  mtSay(MC_CMD[k]||('zsh: command not found: '+v))});
+$('#mtX').onclick=leaveMac;mt.addEventListener('click',e=>{if(!e.target.closest('button'))mtIn.focus({preventScroll:true})});
+addEventListener('keydown',e=>{if(e.key==='Escape')leaveMac()});
+function leave(){if(mode!=='os')return;resetView();$('#drop').classList.remove('on');if(osEl.parentNode===mhost){osEl.classList.remove('mobile');wrap.appendChild(osEl);mhost.style.display='none'}mode='moving';canvas.classList.remove('pass');wrap.classList.remove('on');glare.visible=true;vig.style.opacity=1;brand.classList.remove('hidden');fly(home.p,home.l,1600,()=>{mode='desk';hint.classList.remove('hidden');hctl.classList.remove('hidden')})}
+$('#leave').onclick=leave;
+addEventListener('keydown',e=>{if(e.key==='Escape')leave()});
+const ray=new T.Raycaster(),mv=new T.Vector2(),par=new T.Vector2();
+const onScreen=e=>{mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,cam);return ray.intersectObject(hole).length>0};
+canvas.addEventListener('pointermove',e=>{par.set(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5);canvas.style.cursor=mode==='desk'&&(onScreen(e)||ray.intersectObjects(clickables.map(c=>c[0]),true).length)?'pointer':''});
+canvas.addEventListener('click',e=>{if(dragMoved>8&&mode==='desk')return;if(mode==='orbit'){startTour();return}if(mode==='brew'){endBrewView();return}if(mode==='desk'){if(onScreen(e)){enter();return}const hit=ray.intersectObjects(clickables.map(c=>c[0]),true)[0];if(hit){let o=hit.object;while(o){const c=clickables.find(c=>c[0]===o);if(c){c[1]();return}o=o.parent}}}else if(mode==='intro'&&onScreen(e))endIntro()});
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);CR.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();setHome();if(mode==='os'){zoomPos();cam.position.copy(zp);cam.lookAt(sc)}render()});
+function render(){R.render(S,cam);CR.render(CS,cam)}
+const cur=new T.Vector3();let last=performance.now();
+let yaw=0,pitch=0,zm=1,yawT=0,pitchT=0,zmT=1,dragMoved=0,pinch0=0;const ptrs=new Map();const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));const sph=new T.Spherical();
+const lookT=new T.Vector3(),dirV=new T.Vector3();
+function deskCam(o){dirV.copy(home.l).sub(home.p).normalize();sph.setFromVector3(dirV);sph.theta+=yaw;sph.phi=clamp(sph.phi+pitch,.9,2.1);dirV.setFromSpherical(sph);o.copy(home.p).addScaledVector(dirV,(1-zm)*26);lookT.copy(o).addScaledVector(dirV,30)}
+function resetView(){yaw=yawT=pitch=pitchT=0;zm=zmT=1}
+canvas.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});dragMoved=0;if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)}});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{ptrs.delete(e.pointerId);pinch0=0}));
+canvas.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;dragMoved+=Math.abs(dx)+Math.abs(dy);if(mode!=='desk')return;
+  if(ptrs.size===1){yawT=clamp(yawT+dx*.0032,-.66,.66);pitchT=clamp(pitchT-dy*.0028,-.3,.32)}else if(ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0&&d)zmT=clamp(zmT*pinch0/d,.42,1.3);pinch0=d}});
+canvas.addEventListener('wheel',e=>{if(mode!=='desk')return;e.preventDefault();zmT=clamp(zmT*(1+e.deltaY*.001),.42,1.3)},{passive:false});
+syncCSS();drawH();
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(document.getElementById('loading'))return;
+  // 升降
+  if(dir)deskT=Math.min(HMAX,Math.max(HMIN,deskT+dir*dt*2.6));
+  if(Math.abs(deskT-deskH)>.001){const st=dt*2.6;deskH+=Math.max(-st,Math.min(st,deskT-deskH));DG.position.y=deskH;wash.position.y=deskH+1.6;syncCSS();drawH()}
+  if(mixer)mixer.update(dt);
+  latSteam.update(dt);updBrew(dt);if(mode!=='os')updTerm(now);
+  if(mode==='orbit'){orbA+=dt*.13;const r=40;cam.position.set(-3+Math.sin(orbA)*r,17+Math.sin(orbA*.7)*2,Math.cos(orbA)*r);look.set(-3,6.5,0)}
+  if(tw){const t=Math.min(1,(now-tw.t0)/tw.ms),k=ease(t);cam.position.lerpVectors(tw.p0,tw.p1,k);look.lerpVectors(tw.l0,tw.l1,k);cam.lookAt(look);if(t>=1){const d=tw.done;tw=null;d&&d()}}
+  else if(mode==='desk'){yaw+=(yawT-yaw)*.12;pitch+=(pitchT-pitch)*.12;zm+=(zmT-zm)*.12;deskCam(cur);if(!reduce&&!ptrs.size&&matchMedia('(hover:hover)').matches){cur.x+=par.x*1.2;cur.y-=par.y*.6}cam.position.lerp(cur,.2);look.copy(lookT)}
+  updOverlay(now);
+  if((mode==='os'||mode==='mac')&&!tw)return;
+  cam.lookAt(look);
+  render();
+}
+render();requestAnimationFrame(loop);
+story.classList.add('hidden');brand.classList.add('hidden');
+const enterP=$('#enterP');
+function startTour(){if(mode!=='orbit')return;mode='intro';enterP.classList.add('hidden');story.classList.remove('hidden');go(0)}
+enterP.addEventListener('click',startTour);addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')startTour()});
+boot().then(()=>{brand.classList.remove('hidden');enterP.classList.remove('hidden')});
+}
+}
+
+</script>
+</body>
+</html>
